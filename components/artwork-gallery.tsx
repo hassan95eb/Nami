@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
-import { content, type Artwork } from "@/lib/content";
+import { content, labels, type Artwork } from "@/lib/content";
 import type { Locale } from "@/lib/site";
 
 export function ArtworkGallery({ locale, artworks }: { locale: Locale; artworks: Artwork[] }) {
@@ -22,7 +22,7 @@ export function ArtworkGallery({ locale, artworks }: { locale: Locale; artworks:
 
   return (
     <>
-      <div className="mb-10 flex flex-wrap gap-2" role="group" aria-label={locale === "fa" ? "فیلتر آثار" : "Filter works"}>
+      <div className="mb-10 flex flex-wrap gap-2" role="group" aria-label={labels[locale].filter}>
         {[t.all, ...categories].map((category, index) => {
           const value = index === 0 ? "all" : category;
           const active = filter === value;
@@ -34,12 +34,12 @@ export function ArtworkGallery({ locale, artworks }: { locale: Locale; artworks:
         {visible.map((art, index) => {
           const tall = art.featured || index % 3 === 1;
           return (
-            <article key={art.id} className={`group mb-5 overflow-hidden rounded-[1.5rem] border border-black/10 bg-white dark:border-white/10 dark:bg-white/5 ${tall ? "row-span-[37]" : "row-span-[30]"}`}>
+            <article key={art.id} className={`group mb-5 overflow-hidden border border-black/10 bg-white dark:border-white/10 dark:bg-white/5 ${tall ? "row-span-[37]" : "row-span-[30]"}`}>
               <button type="button" onClick={() => setSelected(art)} className="flex h-full w-full flex-col text-start" aria-label={`${t.open}: ${art.title[locale]}`}>
                 <div className="relative min-h-0 w-full flex-1 overflow-hidden bg-black/5 dark:bg-white/5">
                   <Image src={art.image} alt={`${t.preview}: ${art.title[locale]}`} fill sizes="(max-width: 768px) 94vw, (max-width: 1280px) 47vw, 31vw" className="object-cover transition duration-700 ease-out group-hover:scale-[1.035]" />
-                  <span className="absolute end-4 top-4 rounded-full bg-black/70 px-3 py-1 text-xs text-white backdrop-blur">{t.preview}</span>
-                  <span className="absolute bottom-4 start-4 translate-y-2 rounded-full bg-paper px-4 py-2 text-sm text-ink opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100">{t.open}</span>
+                  <span className="absolute end-4 top-4 bg-black/70 px-3 py-1 text-xs text-white backdrop-blur">{t.preview}</span>
+                  <span className="absolute bottom-4 start-4 translate-y-2 bg-paper px-4 py-2 text-sm text-ink opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100">{t.open}</span>
                 </div>
                 <div className="flex w-full items-end justify-between gap-4 p-5"><div><h3 className="font-bold">{art.title[locale]}</h3><p className="mt-1 text-sm text-black/55 dark:text-white/55">{art.category[locale]}</p></div><span className="text-sm tabular-nums text-black/35 dark:text-white/35">{art.id}</span></div>
               </button>

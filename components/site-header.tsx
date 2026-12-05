@@ -4,7 +4,7 @@ import { FullScreenMenu } from "./full-screen-menu";
 import { content } from "@/lib/content";
 import type { Locale } from "@/lib/site";
 
-export function SiteHeader({ locale, overlay = false }: { locale: Locale; overlay?: boolean }) {
+export function SiteHeader({ locale, overlay = false, path = "/" }: { locale: Locale; overlay?: boolean; path?: string }) {
   const t = content[locale];
   return (
     <header className={`${overlay ? "absolute text-white" : "relative border-b border-black/10 bg-paper text-ink dark:border-white/10 dark:bg-night dark:text-white"} inset-x-0 top-0 z-40`}>
@@ -20,7 +20,7 @@ export function SiteHeader({ locale, overlay = false }: { locale: Locale; overla
           />
           <span className="mt-2 block text-[.64rem] font-medium tracking-[.22em]">{t.artistLatin}</span>
         </Link>
-        <FullScreenMenu locale={locale} />
+        <FullScreenMenu locale={locale} path={path} />
       </div>
     </header>
   );

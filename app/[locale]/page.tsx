@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { HeroSlideshow } from "@/components/hero-slideshow";
 import { SiteHeader } from "@/components/site-header";
-import { collections, content } from "@/lib/content";
+import { collections, content, navItems } from "@/lib/content";
 import { isLocale, localeUrl, locales, type Locale } from "@/lib/site";
 
 export function generateStaticParams() { return locales.map((locale) => ({ locale })); }
@@ -43,7 +43,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section className="border-y border-black/10 bg-white py-24 dark:border-white/10 dark:bg-white/[.03] md:py-32">
         <div className="mx-auto grid w-[min(92%,1200px)] gap-12 md:grid-cols-[.65fr_1.35fr]">
           <p className="section-label">{t.home.archiveLabel}</p>
-          <div><h2 className="display-title text-5xl font-light leading-[1.05] sm:text-7xl">{t.home.archiveTitle}</h2><p className="mt-8 max-w-2xl text-lg leading-9 text-black/55 dark:text-white/55">{t.home.archiveBody}</p><Link href={`/${locale}/portfolio/`} className="mt-9 inline-block border-b border-current pb-1 text-sm uppercase tracking-[.16em]">Portfolio</Link></div>
+          <div><h2 className="display-title text-5xl font-light leading-[1.05] sm:text-7xl">{t.home.archiveTitle}</h2><p className="mt-8 max-w-2xl text-lg leading-9 text-black/55 dark:text-white/55">{t.home.archiveBody}</p><Link href={`/${locale}/portfolio/`} className="mt-9 inline-block border-b border-current pb-1 text-sm uppercase tracking-[.16em]">{locale === "tr" ? navItems[1].label.tr : "Portfolio"}</Link></div>
         </div>
       </section>
 

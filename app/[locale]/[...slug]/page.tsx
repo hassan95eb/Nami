@@ -4,9 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArtworkGallery } from "@/components/artwork-gallery";
 import { SiteHeader } from "@/components/site-header";
-import { artworks, content, sitePaths } from "@/lib/content";
+import { artworks, content, labels, sitePaths } from "@/lib/content";
 import { getPage } from "@/lib/pages";
-import { isLocale, localeUrl, locales, type Locale } from "@/lib/site";
+import { isLocale, languageAlternates, localeUrl, locales, openGraphLocales, type Locale } from "@/lib/site";
 
 type Params = { locale: string; slug: string[] };
 
@@ -24,8 +24,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const description = page.intro[locale];
   return {
     title, description,
-    alternates: { canonical: localeUrl(locale, `/${path}/`), languages: { fa: localeUrl("fa", `/${path}/`), en: localeUrl("en", `/${path}/`) } },
-    openGraph: { title, description, url: localeUrl(locale, `/${path}/`) },
+    alternates: { canonical: localeUrl(locale, `/${path}/`), languages: languageAlternates(`/${path}/`) },
+    openGraph: { title, description, locale: openGraphLocales[locale], url: localeUrl(locale, `/${path}/`) },
   };
 }
 
@@ -40,9 +40,9 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
 
   return (
     <main className="min-h-screen bg-paper text-ink dark:bg-night dark:text-white">
-      <SiteHeader locale={locale} />
+      <SiteHeader locale={locale} path={`/${path}/`} />
       <header className="mx-auto w-[min(92%,1440px)] pb-20 pt-20 md:pb-28 md:pt-28">
-        <p className="section-label">{page.eyebrow}</p>
+        <p className="section-label">{locale === "tr" ? page.turkishEyebrow : page.eyebrow}</p>
         <div className="mt-7 grid gap-8 lg:grid-cols-[1.35fr_.65fr] lg:items-end">
           <h1 className="display-title max-w-5xl text-[clamp(3.5rem,8vw,8rem)] font-light leading-[.9] tracking-[-.045em]">{page.title[locale]}</h1>
           <p className="max-w-xl text-lg leading-9 text-black/55 dark:text-white/55">{page.intro[locale]}</p>
@@ -63,7 +63,7 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
           })}
         </div>
 
-        {path === "cv" && <div className="mt-10 flex flex-wrap items-center gap-4"><span className="border border-black/20 px-6 py-3 text-sm uppercase tracking-[.14em] opacity-50 dark:border-white/20">PDF · {locale === "fa" ? "در انتظار فایل نهایی" : "Awaiting final file"}</span><p className="text-sm text-black/45 dark:text-white/45">{t.pending}</p></div>}
+        {path === "cv" && <div className="mt-10 flex flex-wrap items-center gap-4"><span className="border border-black/20 px-6 py-3 text-sm uppercase tracking-[.14em] opacity-50 dark:border-white/20">PDF · {labels[locale].pdfPending}</span><p className="text-sm text-black/45 dark:text-white/45">{t.pending}</p></div>}
       </section>
 
       {isArchive && (
@@ -72,7 +72,7 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
         </section>
       )}
 
-      <div className="mx-auto w-[min(92%,1200px)] pb-20"><Link href={`/${locale}/${path.startsWith("portfolio/") ? "portfolio/" : ""}`} className="inline-block border-b border-current pb-1 text-sm uppercase tracking-[.14em]">{locale === "fa" ? "بازگشت" : "Back"}</Link></div>
+      <div className="mx-auto w-[min(92%,1200px)] pb-20"><Link href={`/${locale}/${path.startsWith("portfolio/") ? "portfolio/" : ""}`} className="inline-block border-b border-current pb-1 text-sm uppercase tracking-[.14em]">{labels[locale].back}</Link></div>
       <footer className="border-t border-black/10 py-8 text-sm text-black/45 dark:border-white/10 dark:text-white/45"><div className="mx-auto flex w-[min(92%,1440px)] flex-col justify-between gap-3 sm:flex-row"><p>© {new Date().getFullYear()} {t.artist}</p><p>{t.footer}</p></div></footer>
     </main>
   );
