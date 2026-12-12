@@ -45,12 +45,13 @@ export const pages: Record<string, PageContent> = {
     ], image: "/artworks/study-02.svg",
   },
   about: {
-    eyebrow: "About", turkishEyebrow: "Hakkında", title: { fa: "درباره پریسا نامی", en: "About Parisa Nami", tr: "Parisa Nami Hakkında" },
-    intro: { fa: "زندگی‌نامه حرفه‌ای، پیشینه تحصیلی، مسیر هنری و رویکرد مفهومی آثار در این صفحه ارائه می‌شود.", en: "A professional biography, educational background, artistic trajectory and conceptual approach to the work.", tr: "Sanatçının yaşam öyküsü, eğitim geçmişi, sanat yolculuğu ve eserlerinin kavramsal yaklaşımı." },
+    eyebrow: "Sculptor & Painter", turkishEyebrow: "Heykeltıraş ve Ressam",
+    title: { fa: "پریسا نامی", en: "Parisa Nami", tr: "Parisa Nami" },
+    intro: { fa: "مجسمه‌ساز و نقاش ایرانی. در آثار او، چوبی که باد و باران به آن شکل داده‌اند، با درخشش برنز همراه می‌شود.", en: "Iranian sculptor and painter. In her work, wood shaped by wind and rain meets the soft gleam of bronze.", tr: "İranlı heykeltıraş ve ressam. Eserlerinde rüzgâr ve yağmurun biçim verdiği ahşap, bronzun yumuşak ışıltısıyla buluşur." },
     sections: [
-      { title: { fa: "زندگی‌نامه", en: "Biography", tr: "Biyografi" }, body: { fa: "متن نهایی زندگی‌نامه پس از تأیید هنرمند در این بخش قرار می‌گیرد.", en: "The artist-approved biography will be presented here.", tr: "Sanatçının onayladığı biyografi burada yayımlanacak." } },
-      { title: { fa: "بیانیه هنرمند", en: "Artist Statement", tr: "Sanatçı Bildirisi" }, body: { fa: "رویکرد مفهومی، دغدغه‌ها و زمینه‌های اصلی فعالیت هنری.", en: "Conceptual approach, key concerns and areas of artistic practice.", tr: "Kavramsal yaklaşım, temel meseleler ve sanatsal çalışma alanları." } },
-    ], image: "/artworks/study-06.svg",
+      { title: { fa: "از نقاشی تا مجسمه", en: "From painting to sculpture", tr: "Resimden heykele" }, body: { fa: "پریسا نامی، متولد ۱۹۸۸ در اردبیل، از کودکی به نقاشی علاقه داشت. در مجسمه‌سازی، توجه او به فرم‌هایی معطوف شد که بیرون از آتلیه شکل می‌گیرند: شاخه‌های جداافتاده و تکه‌چوب‌هایی که فصل‌ها به‌مرور تغییرشان داده‌اند.", en: "Born in Ardabil in 1988, Parisa Nami became interested in painting as a child. In sculpture, she turned her attention to forms shaped outside the studio: fallen branches and fragments of wood transformed by the seasons.", tr: "1988’de Erdebil’de doğan Parisa Nami, çocuk yaşta resme ilgi duydu. Heykel çalışmalarında atölye dışında biçimlenen formlara yöneldi: yere düşen dallara ve mevsimlerin dönüştürdüğü ahşap parçalarına." } },
+      { title: { fa: "چوبِ پیدا‌شده، برنزِ درخشان", en: "Found wood, gleaming bronze", tr: "Buluntu ahşap, ışıldayan bronz" }, body: { fa: "نامی در متن «افزوده‌ای بر انحناهای مکشوف» از تکه‌چوب‌هایی می‌گوید که هرکدام از پیش فرمی یگانه دارند. برنز را به چوب می‌افزاید تا درخشش فلز در کنار بافت فرسودهٔ آن قرار بگیرد. در برخی آثار، همین پیوند به منقار یا سر یک پرنده بدل می‌شود و شکل چوب هنوز به چشم می‌آید.", en: "In An Addition to Discovered Curvatures, Nami describes finding pieces of wood that already have a distinct form. She adds bronze, setting its gleam against their weathered surfaces. In some sculptures, the bronze becomes a beak or a bird’s head, and the original shape of the wood remains visible.", tr: "Nami, Keşfedilen Eğrilere Bir Eklenti metninde, kendine özgü biçimlere sahip ahşap parçalarını nasıl bulduğunu anlatır. Bronzun ışıltısını ahşabın aşınmış dokusuyla buluşturur. Bazı heykellerde bronz bir gagaya ya da kuş başına dönüşürken ahşabın ilk biçimi görünür kalır." } },
+    ],
   },
   contact: {
     eyebrow: "Contact", turkishEyebrow: "İletişim", title: { fa: "ارتباط و همکاری", en: "Contact & Collaboration", tr: "İletişim ve İş Birliği" },

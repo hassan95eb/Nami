@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArtistAbout } from "@/components/artist-about";
 import { ContactPanel } from "@/components/contact-panel";
 import { ArtworkGallery } from "@/components/artwork-gallery";
 import { SiteHeader } from "@/components/site-header";
@@ -42,7 +43,7 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
   return (
     <main className="min-h-screen bg-paper text-ink dark:bg-night dark:text-white">
       <SiteHeader locale={locale} path={`/${path}/`} />
-      {path !== "contact" && <header className="mx-auto w-[min(92%,1440px)] pb-20 pt-20 md:pb-28 md:pt-28">
+      {path !== "contact" && path !== "about" && <header className="mx-auto w-[min(92%,1440px)] pb-20 pt-20 md:pb-28 md:pt-28">
         <p className="section-label">{locale === "tr" ? page.turkishEyebrow : page.eyebrow}</p>
         <div className="mt-7 grid gap-8 lg:grid-cols-[1.35fr_.65fr] lg:items-end">
           <h1 className="display-title max-w-5xl text-[clamp(3.5rem,8vw,8rem)] font-light leading-[.9] tracking-[-.045em]">{page.title[locale]}</h1>
@@ -56,7 +57,7 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
         </div>
       )}
 
-      {path === "contact" ? <ContactPanel locale={locale} title={page.title[locale]} intro={page.intro[locale]} /> : (
+      {path === "about" ? <ArtistAbout locale={locale} page={page} /> : path === "contact" ? <ContactPanel locale={locale} title={page.title[locale]} intro={page.intro[locale]} /> : (
       <section className="mx-auto w-[min(92%,1200px)] py-20 md:py-28">
         <div className="divide-y divide-black/15 border-y border-black/15 dark:divide-white/15 dark:border-white/15">
           {page.sections.map((section, index) => {
@@ -75,7 +76,7 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
         </section>
       )}
 
-      <div className="mx-auto w-[min(92%,1200px)] pb-20"><Link href={`/${locale}/${path.startsWith("portfolio/") ? "portfolio/" : ""}`} className="inline-block border-b border-current pb-1 text-sm uppercase tracking-[.14em]">{labels[locale].back}</Link></div>
+      <div className="mx-auto w-[min(92%,1200px)] pb-20 pt-8"><Link href={`/${locale}/${path.startsWith("portfolio/") ? "portfolio/" : ""}`} className="inline-block border-b border-current pb-1 text-sm uppercase tracking-[.14em]">{labels[locale].back}</Link></div>
       <footer className="border-t border-black/10 py-8 text-sm text-black/45 dark:border-white/10 dark:text-white/45"><div className="mx-auto flex w-[min(92%,1440px)] flex-col justify-between gap-3 sm:flex-row"><p>© {new Date().getFullYear()} {t.artist}</p><p>{t.footer}</p></div></footer>
     </main>
   );

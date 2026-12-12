@@ -231,9 +231,6 @@ html[lang="fa"] :is(button, input, select, textarea) { font-family: inherit; }
     0 3px 4px #00000035,
     inset 0 0 0 1px #ffffff30; }
 .scroll-gallery-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.gallery-arrow { width: 44px; height: 44px; border: 1px solid currentColor; border-radius: 50%; transition: background 250ms ease, color 250ms ease, opacity 250ms ease; }
-.gallery-arrow:hover:not(:disabled) { background: #11233d; color: white; }
-.gallery-arrow:disabled { opacity: .2; cursor: default; }
 .scroll-gallery-progress { position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: #7c87952b; }
 .scroll-gallery-progress span { display: block; height: 100%; background: currentColor; transform: scaleX(var(--gallery-progress)); transform-origin: left; }
 @media (max-width: 767px) {
@@ -244,34 +241,14 @@ html[lang="fa"] :is(button, input, select, textarea) { font-family: inherit; }
   .scroll-gallery-heading > p { font-size: .75rem; line-height: 1.7; }
   .scroll-gallery { --gallery-card-width: min(34svh, 64vw); }
   .scroll-gallery-footer { flex-wrap: wrap; gap: 12px; }
-  .scroll-gallery-hint { width: 100%; }
-  .scroll-gallery-footer .gallery-arrow { width: 40px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .scroll-gallery-track { will-change: auto; }
 }
 
-.gallery-ghost-number {
-  position: absolute;
-  inset-inline-start: 4%;
-  top: 10%;
-  font-size: clamp(160px, 32vw, 420px);
-  font-weight: 100;
-  line-height: 1;
-  opacity: .035;
-  pointer-events: none;
-  animation: gallery-number-reveal 600ms ease both;
-}
 .scroll-gallery-heading, .scroll-gallery-footer { position: relative; z-index: 2; }
 .scroll-gallery-heading { animation: none; }
 .scroll-gallery-image img { will-change: transform; }
-.gallery-counter { display: inline-block; animation: gallery-count-reveal 400ms ease both; }
-.scroll-gallery-hint span { display: inline-block; animation: gallery-scroll-hint 1800ms ease-in-out infinite; }
-.gallery-arrow:hover:not(:disabled) { transform: scale(1.08); }
-.gallery-arrow:active:not(:disabled) { transform: scale(.94); }
-@keyframes gallery-number-reveal { from { opacity: 0; transform: translateY(28px); } to { opacity: .035; transform: translateY(0); } }
-@keyframes gallery-count-reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes gallery-scroll-hint { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 @media (max-width: 767px) {
   .scroll-gallery-viewport { padding-block: 28px; margin-block: -16px; }
 }
