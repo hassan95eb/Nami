@@ -4,10 +4,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { content, navItems } from "@/lib/content";
-import { languageNames, locales, type Locale } from "@/lib/site";
-import { ThemeToggle } from "./theme-toggle";
+import type { Locale } from "@/lib/site";
 
-export function FullScreenMenu({ locale, path }: { locale: Locale; path: string }) {
+export function FullScreenMenu({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
   const t = content[locale];
 
@@ -36,14 +35,7 @@ export function FullScreenMenu({ locale, path }: { locale: Locale; path: string 
 
         <div className="mt-9 h-px w-20 bg-white/15" />
         <p className="mt-6 text-xs uppercase tracking-[.16em] text-white/50">{t.menu.instagram}</p>
-        <div className="mt-5 flex items-center gap-3 text-xs uppercase tracking-[.16em]">
-          {locales.map((language) => language === locale ? (
-            <span key={language} lang={language} aria-current="true" className="font-bold">{languageNames[language]}</span>
-          ) : (
-            <Link key={language} href={`/${language}${path}`} hrefLang={language} lang={language} onClick={() => setOpen(false)} className="text-white/65 transition hover:text-white">{languageNames[language]}</Link>
-          ))}
-          <span className="ms-2"><ThemeToggle label={t.theme} /></span>
-        </div>
+
       </div>
     </div>,
     document.body,
