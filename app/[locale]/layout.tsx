@@ -23,5 +23,5 @@ const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t
 export default async function LocaleLayout({ children, params }: Readonly<{ children: React.ReactNode; params: Promise<{ locale: string }> }>) {
   const { locale } = await params;
   const validLocale: Locale = isLocale(locale) ? locale : "fa";
-  return <html lang={validLocale} dir={validLocale === "fa" ? "rtl" : "ltr"} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head><body>{children}</body></html>;
+  return <html lang={validLocale} dir={validLocale === "fa" ? "rtl" : "ltr"} suppressHydrationWarning><head>{validLocale === "fa" && <link rel="preload" href="/fonts/vazir/Vazir-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />}<script dangerouslySetInnerHTML={{ __html: themeScript }} /></head><body>{children}</body></html>;
 }

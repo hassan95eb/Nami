@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Vazir";
+  src: url("/fonts/vazir/Vazir-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
@@ -11,7 +19,7 @@
   --color-mist: #e4e3df;
 }
 
-:root { color-scheme: light; --font-persian: "Pinar", Tahoma, Arial, sans-serif; }
+:root { color-scheme: light; --font-persian: "Vazir", Tahoma, Arial, sans-serif; }
 :root.dark { color-scheme: dark; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -115,7 +123,7 @@ html[lang="fa"] .display-title { font-family: var(--font-persian); font-stretch:
   .hero-motion-image { transform: none; filter: grayscale(1) contrast(1.08) brightness(.9); }
 }
 
-/* Persian font family is ready for the supplied Pinar webfont. */
+/* Apply the bundled Vazir font to all Persian text and form controls. */
 html[lang="fa"] { --font-sans: var(--font-persian); }
 html[lang="fa"] body, :lang(fa) { font-family: var(--font-persian); }
 html[lang="fa"] :is(button, input, select, textarea) { font-family: inherit; }
