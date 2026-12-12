@@ -1,7 +1,7 @@
 import type { Locale } from "./site";
 
 type LocalizedText = Record<Locale, string>;
-export type PageSection = { title: LocalizedText; body: LocalizedText; href?: string };
+export type PageSection = { title: LocalizedText; body: LocalizedText; href?: string; source?: { label: string; url: string } };
 export type PageContent = { eyebrow: string; turkishEyebrow: string; title: LocalizedText; intro: LocalizedText; sections: PageSection[]; image?: string };
 
 export const pages: Record<string, PageContent> = {
@@ -29,10 +29,26 @@ export const pages: Record<string, PageContent> = {
     eyebrow: "Curriculum Vitae", turkishEyebrow: "Özgeçmiş", title: { fa: "رزومه حرفه‌ای", en: "Curriculum Vitae", tr: "Özgeçmiş" },
     intro: { fa: "نمایی منظم از تحصیلات، تجربه حرفه‌ای، نمایشگاه‌ها، پروژه‌ها و فعالیت‌های پژوهشی.", en: "A structured overview of education, professional practice, exhibitions, projects and research.", tr: "Eğitim, mesleki deneyim, sergiler, projeler ve araştırma çalışmalarına genel bakış." },
     sections: [
-      { title: { fa: "تحصیلات", en: "Education", tr: "Eğitim" }, body: { fa: "اطلاعات تحصیلی هنرمند", en: "Academic background", tr: "Akademik geçmiş" } },
-      { title: { fa: "تجربه حرفه‌ای", en: "Professional Experience", tr: "Mesleki Deneyim" }, body: { fa: "سوابق و همکاری‌های حرفه‌ای", en: "Professional roles and collaborations", tr: "Mesleki görevler ve iş birlikleri" } },
-      { title: { fa: "نمایشگاه‌ها و جوایز", en: "Exhibitions & Awards", tr: "Sergiler ve Ödüller" }, body: { fa: "فهرست زمانی نمایشگاه‌ها و دستاوردها", en: "Chronological record of exhibitions and recognition", tr: "Sergilerin ve başarıların kronolojik listesi" } },
-      { title: { fa: "پروژه‌ها، تدریس و پژوهش", en: "Projects, Teaching & Research", tr: "Projeler, Öğretim ve Araştırma" }, body: { fa: "پروژه‌های منتخب، سوابق تدریس و انتشارات", en: "Selected projects, teaching, publications and research", tr: "Seçili projeler, öğretim deneyimi, yayınlar ve araştırmalar" } },
+      {
+        title: { fa: "تحصیلات", en: "Education", tr: "Eğitim" },
+        body: { fa: "۱۳۹۰: کارشناسی صنایع دستی، دانشکدهٔ هنرهای زیبای دانشگاه مازندران. سپس ادامهٔ تحصیل در مقطع کارشناسی ارشد در دانشگاه هنر تبریز.", en: "2011–12: Bachelor’s degree in Handicrafts, Faculty of Fine Arts, University of Mazandaran. Nami then pursued graduate studies at Tabriz Islamic Art University.", tr: "2011–12: Mazenderan Üniversitesi Güzel Sanatlar Fakültesi, El Sanatları lisansı. Ardından Tebriz İslam Sanat Üniversitesi’nde yüksek lisans öğrenimi." },
+        source: { label: "Parisa Nami · Biography", url: "https://parisanami.com/biography" },
+      },
+      {
+        title: { fa: "فعالیت حرفه‌ای", en: "Professional Practice", tr: "Mesleki Deneyim" },
+        body: { fa: "نامی مجسمه‌سازی را در ۱۳۸۴ آغاز کرد. پس از تحصیلات ارشد به اردبیل بازگشت و مؤسسهٔ آموزش هنر فنی‌وحرفه‌ای تأسیس کرد. تدریس دانشگاهی، آموزش در آتلیه و مشاورهٔ هنری برای پروژه‌های زیباسازی شهری بخشی از سابقهٔ اوست.", en: "Nami began sculpting in 2005–06. After her graduate studies, she returned to Ardabil and founded a vocational art institute. Her practice includes university teaching, studio instruction and arts consultancy for urban beautification projects.", tr: "Nami 2005–06’da heykel yapmaya başladı. Yüksek lisans öğreniminin ardından Erdebil’e dönerek bir mesleki sanat eğitimi kurumu kurdu. Üniversite ve atölye eğitimi verdi, kentsel güzelleştirme projelerinde sanat danışmanlığı yaptı." },
+        source: { label: "Parisa Nami · Biography", url: "https://parisanami.com/parisa-nami-biography" },
+      },
+      {
+        title: { fa: "نمایشگاه‌های منتخب", en: "Selected Exhibitions", tr: "Seçili Sergiler" },
+        body: { fa: "۲۰۲۲: آرت‌کانتکت استانبول، پارس آرت. ۲۰۲۴: نمایشگاه گروهی «سلام»، موزهٔ وان. ۲۰۲۵: آرت‌کانتکت استانبول، گالری زیبا. ۲۰۲۶: نمایشگاه گروهی «Şahmaranla Kesişen Yollar»، موزهٔ سرامیک چاناک‌قلعه.", en: "2022: ArtContact Istanbul, Pars Arte. 2024: Selam, Van Museum. 2025: ArtContact Istanbul, Ziba Art Gallery. 2026: Şahmaranla Kesişen Yollar, Çanakkale Ceramic Museum.", tr: "2022: ArtContact İstanbul, Pars Arte. 2024: Selam, Van Müzesi. 2025: ArtContact İstanbul, Ziba Art Gallery. 2026: Şahmaranla Kesişen Yollar, Çanakkale Seramik Müzesi." },
+        href: "exhibitions-recognition",
+      },
+      {
+        title: { fa: "همکاری سینمایی", en: "Film Collaboration", tr: "Sinema İş Birliği" },
+        body: { fa: "۲۰۲۳: سرمایه‌گذار فیلم «مکنون» (Latent) به کارگردانی کامران حسین‌زاده.", en: "2023: Investor in Latent, directed by Kamran Hosseinzadeh.", tr: "2023: Kamran Hosseinzadeh’in yönettiği Latent filminin yatırımcısı." },
+        source: { label: "Parisa Nami · Latent", url: "https://parisanami.com/latent-film" },
+      },
     ],
   },
   press: {

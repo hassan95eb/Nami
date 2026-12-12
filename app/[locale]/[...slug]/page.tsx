@@ -1,3 +1,4 @@
+import { MediaArchive } from "@/components/media-archive";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -38,6 +39,7 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
   const page = getPage(path);
   if (!page) notFound();
   const t = content[locale];
+  const mediaKind = path === "press" ? "press" : path === "exhibitions-recognition" ? "exhibitions" : null;
   const isArchive = path.startsWith("portfolio/");
 
   return (
@@ -51,22 +53,21 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
         </div>
       </header>}
 
-      {page.image && (
+      {page.image && !mediaKind && (
         <div className="relative mx-auto aspect-[16/8] w-[min(96%,1700px)] overflow-hidden bg-black/5 md:aspect-[16/7]">
           <Image src={page.image} alt={page.title[locale]} fill priority sizes="96vw" className="object-cover" />
         </div>
       )}
 
-      {path === "about" ? <ArtistAbout locale={locale} page={page} /> : path === "contact" ? <ContactPanel locale={locale} title={page.title[locale]} intro={page.intro[locale]} /> : (
+      {mediaKind ? <MediaArchive locale={locale} kind={mediaKind} /> : path === "about" ? <ArtistAbout locale={locale} page={page} /> : path === "contact" ? <ContactPanel locale={locale} title={page.title[locale]} intro={page.intro[locale]} /> : (
       <section className="mx-auto w-[min(92%,1200px)] py-20 md:py-28">
         <div className="divide-y divide-black/15 border-y border-black/15 dark:divide-white/15 dark:border-white/15">
           {page.sections.map((section, index) => {
-            const row = <div className="grid gap-5 py-8 transition md:grid-cols-[70px_.8fr_1.2fr] md:items-start md:py-10"><span className="text-sm text-black/35 dark:text-white/35">0{index + 1}</span><h2 className="text-2xl font-light md:text-3xl">{section.title[locale]}</h2><p className="max-w-xl leading-8 text-black/55 dark:text-white/55">{section.body[locale]}</p></div>;
+            const row = <div className="grid gap-5 py-8 transition md:grid-cols-[70px_.8fr_1.2fr] md:items-start md:py-10"><span className="text-sm text-black/35 dark:text-white/35">0{index + 1}</span><h2 className="text-2xl font-light md:text-3xl">{section.title[locale]}</h2><div><p className="max-w-xl leading-8 text-black/70 dark:text-white/75">{section.body[locale]}</p>{section.source && <a className="mt-3 inline-block text-sm underline underline-offset-4" href={section.source.url} dir="ltr">{section.source.label} <span aria-hidden="true">↗</span></a>}</div></div>;
             return section.href ? <Link key={section.title.en} href={`/${locale}/${section.href}/`} className="group block hover:opacity-55">{row}</Link> : <div key={section.title.en}>{row}</div>;
           })}
         </div>
 
-        {path === "cv" && <div className="mt-10 flex flex-wrap items-center gap-4"><span className="border border-black/20 px-6 py-3 text-sm uppercase tracking-[.14em] opacity-50 dark:border-white/20">PDF · {labels[locale].pdfPending}</span><p className="text-sm text-black/45 dark:text-white/45">{t.pending}</p></div>}
       </section>
       )}
 
