@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ContactPanel } from "@/components/contact-panel";
 import { ArtworkGallery } from "@/components/artwork-gallery";
 import { SiteHeader } from "@/components/site-header";
 import { artworks, content, labels, sitePaths } from "@/lib/content";
@@ -41,13 +42,13 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
   return (
     <main className="min-h-screen bg-paper text-ink dark:bg-night dark:text-white">
       <SiteHeader locale={locale} path={`/${path}/`} />
-      <header className="mx-auto w-[min(92%,1440px)] pb-20 pt-20 md:pb-28 md:pt-28">
+      {path !== "contact" && <header className="mx-auto w-[min(92%,1440px)] pb-20 pt-20 md:pb-28 md:pt-28">
         <p className="section-label">{locale === "tr" ? page.turkishEyebrow : page.eyebrow}</p>
         <div className="mt-7 grid gap-8 lg:grid-cols-[1.35fr_.65fr] lg:items-end">
           <h1 className="display-title max-w-5xl text-[clamp(3.5rem,8vw,8rem)] font-light leading-[.9] tracking-[-.045em]">{page.title[locale]}</h1>
           <p className="max-w-xl text-lg leading-9 text-black/55 dark:text-white/55">{page.intro[locale]}</p>
         </div>
-      </header>
+      </header>}
 
       {page.image && (
         <div className="relative mx-auto aspect-[16/8] w-[min(96%,1700px)] overflow-hidden bg-black/5 md:aspect-[16/7]">
@@ -55,6 +56,7 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
         </div>
       )}
 
+      {path === "contact" ? <ContactPanel locale={locale} title={page.title[locale]} intro={page.intro[locale]} /> : (
       <section className="mx-auto w-[min(92%,1200px)] py-20 md:py-28">
         <div className="divide-y divide-black/15 border-y border-black/15 dark:divide-white/15 dark:border-white/15">
           {page.sections.map((section, index) => {
@@ -65,6 +67,7 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
 
         {path === "cv" && <div className="mt-10 flex flex-wrap items-center gap-4"><span className="border border-black/20 px-6 py-3 text-sm uppercase tracking-[.14em] opacity-50 dark:border-white/20">PDF · {labels[locale].pdfPending}</span><p className="text-sm text-black/45 dark:text-white/45">{t.pending}</p></div>}
       </section>
+      )}
 
       {isArchive && (
         <section className="border-t border-black/10 py-20 dark:border-white/10 md:py-28">
