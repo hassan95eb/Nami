@@ -5,9 +5,9 @@ import { getPage } from "@/lib/pages";
 import type { Locale } from "@/lib/site";
 
 const text = {
-  fa: { role: "مجسمه‌ساز و نقاش", portrait: "پریسا نامی کنار یکی از مجسمه‌هایش", archive: "هنرمند در نمایشگاه", photos: ["پریسا نامی در فضای گالری", "هنرمند پشت میز نمایش آثار", "پریسا نامی کنار مجسمه‌های چوب و برنز", "عکس گروهی در فضای نمایشگاه"], works: "مشاهدهٔ آثار" },
-  en: { role: "Sculptor & painter", portrait: "Parisa Nami beside one of her sculptures", archive: "The artist in exhibitions", photos: ["Parisa Nami in a gallery", "The artist behind a display of her sculptures", "Parisa Nami beside wood and bronze sculptures", "Group photograph in an exhibition space"], works: "Explore the works" },
-  tr: { role: "Heykeltıraş ve ressam", portrait: "Parisa Nami, heykellerinden birinin yanında", archive: "Sergilerde sanatçı", photos: ["Parisa Nami galeride", "Sanatçı sergilenen heykellerinin arkasında", "Parisa Nami ahşap ve bronz heykellerinin yanında", "Sergi alanında grup fotoğrafı"], works: "Eserleri keşfedin" },
+  fa: { role: "مجسمه‌ساز", portrait: "پریسا نامی کنار یکی از مجسمه‌هایش", archive: "هنرمند در نمایشگاه", photos: ["پریسا نامی در فضای گالری", "هنرمند پشت میز نمایش آثار", "پریسا نامی کنار مجسمه‌های چوب و برنز", "عکس گروهی در فضای نمایشگاه"], works: "مشاهدهٔ آثار" },
+  en: { role: "Sculptor", portrait: "Parisa Nami beside one of her sculptures", archive: "The artist in exhibitions", photos: ["Parisa Nami in a gallery", "The artist behind a display of her sculptures", "Parisa Nami beside wood and bronze sculptures", "Group photograph in an exhibition space"], works: "Explore the works" },
+  tr: { role: "Heykeltıraş", portrait: "Parisa Nami, heykellerinden birinin yanında", archive: "Sergilerde sanatçı", photos: ["Parisa Nami galeride", "Sanatçı sergilenen heykellerinin arkasında", "Parisa Nami ahşap ve bronz heykellerinin yanında", "Sergi alanında grup fotoğrafı"], works: "Eserleri keşfedin" },
 };
 
 const photos = [

@@ -40,12 +40,12 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
   if (!page) notFound();
   const t = content[locale];
   const mediaKind = path === "press" ? "press" : path === "exhibitions-recognition" ? "exhibitions" : null;
-  const isArchive = path.startsWith("portfolio/");
+  const isPortfolio = path === "portfolio";
 
   return (
     <main className="min-h-screen bg-paper text-ink dark:bg-night dark:text-white">
       <SiteHeader locale={locale} path={`/${path}/`} />
-      {path !== "contact" && path !== "about" && <header className="mx-auto w-[min(92%,1440px)] pb-20 pt-20 md:pb-28 md:pt-28">
+      {path !== "contact" && path !== "about" && <header className={isPortfolio ? "portfolio-heading" : "mx-auto w-[min(92%,1440px)] pb-20 pt-20 md:pb-28 md:pt-28"}>
         <p className="section-label">{locale === "tr" ? page.turkishEyebrow : page.eyebrow}</p>
         <div className="mt-7 grid gap-8 lg:grid-cols-[1.35fr_.65fr] lg:items-end">
           <h1 className="display-title max-w-5xl text-[clamp(3.5rem,8vw,8rem)] font-light leading-[.9] tracking-[-.045em]">{page.title[locale]}</h1>
@@ -59,7 +59,11 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
         </div>
       )}
 
-      {mediaKind ? <MediaArchive locale={locale} kind={mediaKind} /> : path === "about" ? <ArtistAbout locale={locale} page={page} /> : path === "contact" ? <ContactPanel locale={locale} title={page.title[locale]} intro={page.intro[locale]} /> : (
+      {mediaKind ? <MediaArchive locale={locale} kind={mediaKind} /> : path === "about" ? <ArtistAbout locale={locale} page={page} /> : path === "contact" ? <ContactPanel locale={locale} title={page.title[locale]} intro={page.intro[locale]} /> : isPortfolio ? (
+        <section className="mx-auto w-[min(92%,1440px)] pb-20 md:pb-28">
+          <ArtworkGallery locale={locale} artworks={artworks} />
+        </section>
+      ) : (
       <section className="mx-auto w-[min(92%,1200px)] py-20 md:py-28">
         <div className="divide-y divide-black/15 border-y border-black/15 dark:divide-white/15 dark:border-white/15">
           {page.sections.map((section, index) => {
@@ -71,13 +75,7 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
       </section>
       )}
 
-      {isArchive && (
-        <section className="border-t border-black/10 py-20 dark:border-white/10 md:py-28">
-          <div className="mx-auto w-[min(92%,1440px)]"><div className="mb-12"><p className="section-label">{t.gallery.eyebrow}</p><h2 className="display-title mt-4 text-5xl font-light sm:text-7xl">{t.gallery.title}</h2><p className="mt-5 max-w-2xl leading-8 text-black/55 dark:text-white/55">{t.gallery.body}</p></div><ArtworkGallery locale={locale} artworks={artworks} /></div>
-        </section>
-      )}
-
-      <div className="mx-auto w-[min(92%,1200px)] pb-20 pt-8"><Link href={`/${locale}/${path.startsWith("portfolio/") ? "portfolio/" : ""}`} className="inline-block border-b border-current pb-1 text-sm uppercase tracking-[.14em]">{labels[locale].back}</Link></div>
+      <div className="mx-auto w-[min(92%,1200px)] pb-20 pt-8"><Link href={`/${locale}/`} className="inline-block border-b border-current pb-1 text-sm uppercase tracking-[.14em]">{labels[locale].back}</Link></div>
       <footer className="border-t border-black/10 py-8 text-sm text-black/45 dark:border-white/10 dark:text-white/45"><div className="mx-auto flex w-[min(92%,1440px)] flex-col justify-between gap-3 sm:flex-row"><p>© {new Date().getFullYear()} {t.artist}</p><p>{t.footer}</p></div></footer>
     </main>
   );

@@ -1,3 +1,4 @@
+import Script from "next/script";
 import type { Metadata } from "next";
 import "../globals.css";
 import { content } from "@/lib/content";
@@ -23,5 +24,5 @@ const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t
 export default async function LocaleLayout({ children, params }: Readonly<{ children: React.ReactNode; params: Promise<{ locale: string }> }>) {
   const { locale } = await params;
   const validLocale: Locale = isLocale(locale) ? locale : "fa";
-  return <html lang={validLocale} dir={validLocale === "fa" ? "rtl" : "ltr"} suppressHydrationWarning><head>{validLocale === "fa" && <link rel="preload" href="/fonts/vazir/Vazir-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />}<script dangerouslySetInnerHTML={{ __html: themeScript }} /></head><body>{children}</body></html>;
+  return <html lang={validLocale} dir={validLocale === "fa" ? "rtl" : "ltr"} suppressHydrationWarning><head><link rel="preload" href="/fonts/estedad/Estedad-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />{validLocale === "fa" && <link rel="preload" href="/fonts/vazir/Vazir-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />}<Script id="theme-initializer" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: themeScript }} /></head><body>{children}</body></html>;
 }

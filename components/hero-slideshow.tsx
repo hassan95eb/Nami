@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { DepthSection } from "@/components/depth-section";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import type { Swiper as SwiperInstance } from "swiper";
@@ -40,7 +41,7 @@ const slides = [
     body: { fa: "بافت، نور و فرم در کنار هم؛ روایتی نزدیک از جهان مجسمه‌های پریسا نامی.", en: "Texture, light and form come together. An intimate view of Parisa Nami’s sculptural world.", tr: "Doku, ışık ve biçim bir arada. Parisa Nami’nin heykel dünyasına samimi bir bakış." },
     alt: { fa: "نمای متحرک جزئیات مجسمه با حضور پریسا نامی در پس‌زمینه", en: "Animated sculpture detail with Parisa Nami in the background", tr: "Arka planda Parisa Nami ile hareketli heykel detayı" },
     href: "portfolio/",
-    cta: { fa: "مشاهدهٔ مجموعه‌ها", en: "View collections", tr: "Koleksiyonları görün" },
+    cta: { fa: "مشاهدهٔ مجسمه‌ها", en: "View sculptures", tr: "Heykelleri görün" },
   },
 ];
 
@@ -77,7 +78,7 @@ export function HeroSlideshow({ locale }: { locale: Locale }) {
   }
 
   return (
-    <section className="hero-stage relative isolate overflow-hidden text-white" aria-label={content[locale].home.heroTitle} aria-roledescription="carousel">
+    <DepthSection id="hero" className="hero-stage relative isolate overflow-hidden text-white" label={content[locale].home.heroTitle} roleDescription="carousel">
 
       <div className="hero-shade" aria-hidden="true" />
       <div className="hero-layout mx-auto w-[min(88%,1600px)]" dir="ltr">
@@ -147,6 +148,6 @@ export function HeroSlideshow({ locale }: { locale: Locale }) {
           </button>
         </div>
       </div>
-    </section>
+    </DepthSection>
   );
 }

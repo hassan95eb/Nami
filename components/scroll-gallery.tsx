@@ -2,13 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
+import { artworks } from "@/lib/content";
 import type { Locale } from "@/lib/site";
 
 const copy = {
-  fa: { label: "نگاهی نزدیک‌تر", title: "فرم، بافت، خیال", body: "شش قاب از جهان مجسمه‌های پریسا نامی", all: "مشاهدهٔ همهٔ آثار", image: "تصویر", details: "جزئیات اثر", descriptions: ["مجسمهٔ اسب دریایی روی پایهٔ روشن", "مجسمهٔ کشیدهٔ پرنده با جزئیات طلایی", "مجسمهٔ پرنده روی پایهٔ مرمر مشکی", "نمای نزدیک پرنده با سر طلایی", "جزئیات سر و بافت مجسمهٔ اسب دریایی", "جزئیات سر طلایی مجسمهٔ پرنده"] },
-  en: { label: "A closer look", title: "Form. Texture. Imagination.", body: "Six frames from the sculptural world of Parisa Nami", all: "View all works", image: "Image", details: "Artwork detail", descriptions: ["Seahorse sculpture on a light pedestal", "Elongated bird sculpture with golden details", "Bird sculpture on a black marble pedestal", "Close view of a bird with a golden head", "Head and texture detail of the seahorse sculpture", "Golden head detail of a bird sculpture"] },
-  tr: { label: "Yakından bakış", title: "Biçim. Doku. Hayal.", body: "Parisa Nami’nin heykel dünyasından altı kare", all: "Tüm eserleri görün", image: "Görsel", details: "Eser detayı", descriptions: ["Açık renk kaide üzerinde denizatı heykeli", "Altın detaylı uzun kuş heykeli", "Siyah mermer kaide üzerinde kuş heykeli", "Altın başlı kuşun yakın görünümü", "Denizatı heykelinin baş ve doku detayı", "Kuş heykelinin altın baş detayı"] },
+  fa: { label: "نگاهی نزدیک‌تر", title: "فرم، بافت، خیال", body: "شش قاب از جهان مجسمه‌های پریسا نامی", all: "مشاهدهٔ همهٔ آثار", image: "تصویر", details: "جزئیات اثر" },
+  en: { label: "A closer look", title: "Form. Texture. Imagination.", body: "Six frames from the sculptural world of Parisa Nami", all: "View all works", image: "Image", details: "Artwork detail" },
+  tr: { label: "Yakından bakış", title: "Biçim. Doku. Hayal.", body: "Parisa Nami’nin heykel dünyasından altı kare", all: "Tüm eserleri görün", image: "Görsel", details: "Eser detayı" },
 };
 
 export function ScrollGallery({ locale }: { locale: Locale }) {
@@ -44,8 +45,8 @@ export function ScrollGallery({ locale }: { locale: Locale }) {
         const offset = Math.max(-2, Math.min(2, index - focus));
         const depth = Math.min(1, Math.abs(offset));
         card.style.transform = motion.matches ? "none" :
-          `perspective(850px) translate3d(0, ${depth * 32}px, ${45 - depth * 235}px) rotateY(${-offset * 25}deg) rotateX(${depth * 5}deg) rotateZ(${offset * 1.5}deg) scale(${1 - depth * .1})`;
-        card.style.opacity = String(1 - depth * .35);
+          `perspective(950px) translate3d(0, ${depth * 45}px, ${85 - depth * 330}px) rotateY(${-offset * 38}deg) rotateX(${depth * 11}deg) rotateZ(${offset * 3}deg) scale(${1 - depth * .12})`;
+        card.style.opacity = String(1 - depth * .4);
         card.style.setProperty("--card-depth", String(depth));
         card.style.setProperty("--card-shadow-x", `${-offset * 16}px`);
         card.style.zIndex = String(Math.round((2 - depth) * 10));
@@ -75,10 +76,10 @@ export function ScrollGallery({ locale }: { locale: Locale }) {
       window.removeEventListener("scroll", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [t.descriptions.length]);
+  }, []);
 
   return (
-    <section ref={sectionRef} className="scroll-gallery" aria-labelledby="selected-works-title">
+    <section ref={sectionRef} className="scroll-gallery" style={{ "--gallery-steps": artworks.length - 1 } as CSSProperties} aria-labelledby="selected-works-title">
       <div className="scroll-gallery-sticky">
         <div className="scroll-gallery-heading mx-auto w-[min(88%,1600px)]">
           <div>
@@ -89,10 +90,10 @@ export function ScrollGallery({ locale }: { locale: Locale }) {
         </div>
         <div ref={viewportRef} className="scroll-gallery-viewport" dir="ltr">
           <div ref={trackRef} className="scroll-gallery-track">
-            {t.descriptions.map((description, index) => (
-              <figure key={index} className="scroll-gallery-card">
+            {artworks.map((art, index) => (
+              <figure key={art.id} className="scroll-gallery-card">
                 <div className="scroll-gallery-image">
-                  <Image src={`/images/selected-works/sculpture-${String(index + 1).padStart(2, "0")}.jpg`} alt={description} fill sizes="(max-width: 767px) 65vw, 400px" className="object-contain" />
+                  <Image src={art.image} alt={`${t.image} ${index + 1}`} fill sizes="(max-width: 767px) 65vw, 400px" className="object-contain" />
                 </div>
 
               </figure>
