@@ -27,7 +27,7 @@ export function ArtistAbout({ locale, page }: { locale: Locale; page: NonNullabl
           <p className="text-sm text-[#e2c888]">{t.role}</p>
           <h1 className="mt-5 text-[clamp(3rem,7vw,7.5rem)] font-light leading-tight">{page.title[locale]}</h1>
           <p className="mt-6 max-w-md text-base leading-8 text-white/85">{page.intro[locale]}</p>
-          <Link href={`/${locale}/portfolio/`} className="mt-8 w-fit border-b border-[#e2c888] pb-2 text-sm hover:text-[#e2c888]">{t.works} <span aria-hidden="true">↗</span></Link>
+          <Link href={`/${locale}/portfolio/`} className="mt-8 w-fit border-b border-[#e2c888] pb-2 text-sm hover:text-[#e2c888]">{t.works} </Link>
         </div>
         <Image src="/images/about/portrait.jpg" alt={t.portrait} width={2376} height={1772} preload sizes="(min-width: 1024px) 60vw, 100vw" className="h-full w-full object-cover" />
       </header>
@@ -51,7 +51,7 @@ export function ArtistAbout({ locale, page }: { locale: Locale; page: NonNullabl
           </div>
           <div className="mt-12 flex flex-wrap gap-6 border-t border-current/20 pt-6">
             {navItems.filter((item) => item.slug === "exhibitions-recognition" || item.slug === "contact").map((item) => (
-              <Link key={item.slug} href={`/${locale}/${item.slug}/`} className="border-b border-current/40 pb-1 hover:border-current">{item.label[locale]} <span aria-hidden="true">↗</span></Link>
+              <Link key={item.slug} href={`/${locale}/${item.slug}/`} className="border-b border-current/40 pb-1 hover:border-current">{item.label[locale]} </Link>
             ))}
           </div>
         </div>

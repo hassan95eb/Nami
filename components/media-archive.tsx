@@ -14,7 +14,7 @@ export function MediaArchive({ locale, kind }: { locale: Locale; kind: "press" |
           <p className="mb-2 leading-8 opacity-80">{entry.summary[languageIndex]}</p>
           <ul className="mt-auto flex flex-wrap gap-x-5 gap-y-3">
             {entry.sources.map(([name, url]) => (
-              <li key={url}><a href={url} className="text-sm underline underline-offset-4" dir="ltr">{name} <span aria-hidden="true">↗</span></a></li>
+              <li key={url}><a href={url} className="text-sm underline underline-offset-4" dir="ltr">{name} </a></li>
             ))}
           </ul>
         </article>

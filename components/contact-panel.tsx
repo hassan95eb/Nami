@@ -48,7 +48,6 @@ export function ContactPanel({ locale, title, intro }: { locale: Locale; title: 
                   {label === "Instagram" ? <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></> : <><path d="M20 11.5a8 8 0 0 1-12 7l-4 1 1-4a8 8 0 1 1 15-4Z" /><path d="M9 8c0 3 2 5 5 6l1-1" /></>}
                 </svg>
                 {label}
-                <span aria-hidden="true">↗</span>
               </a>
             </li>
           ))}

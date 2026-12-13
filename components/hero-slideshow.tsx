@@ -89,9 +89,7 @@ export function HeroSlideshow({ locale }: { locale: Locale }) {
           <div className="mt-8 sm:mt-10">
             <Link href={`/${locale}/${current.href}`} className="hero-cta">
               <span className="hero-cta-label">{current.cta[locale]}</span>
-              <span className="hero-cta-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              </span>
+
             </Link>
           </div>
         </div>

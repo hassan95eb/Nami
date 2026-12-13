@@ -1,3 +1,4 @@
+import { CvRoadmap } from "@/components/cv-roadmap";
 import { MediaArchive } from "@/components/media-archive";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -63,11 +64,11 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
         <section className="mx-auto w-[min(92%,1440px)] pb-20 md:pb-28">
           <ArtworkGallery locale={locale} artworks={artworks} />
         </section>
-      ) : (
+      ) : path === "cv" ? <CvRoadmap sections={page.sections} locale={locale} /> : (
       <section className="mx-auto w-[min(92%,1200px)] py-20 md:py-28">
         <div className="divide-y divide-black/15 border-y border-black/15 dark:divide-white/15 dark:border-white/15">
           {page.sections.map((section, index) => {
-            const row = <div className="grid gap-5 py-8 transition md:grid-cols-[70px_.8fr_1.2fr] md:items-start md:py-10"><span className="text-sm text-black/35 dark:text-white/35">0{index + 1}</span><h2 className="text-2xl font-light md:text-3xl">{section.title[locale]}</h2><div><p className="max-w-xl leading-8 text-black/70 dark:text-white/75">{section.body[locale]}</p>{section.source && <a className="mt-3 inline-block text-sm underline underline-offset-4" href={section.source.url} dir="ltr">{section.source.label} <span aria-hidden="true">↗</span></a>}</div></div>;
+            const row = <div className="grid gap-5 py-8 transition md:grid-cols-[70px_.8fr_1.2fr] md:items-start md:py-10"><span className="text-sm text-black/35 dark:text-white/35">0{index + 1}</span><h2 className="text-2xl font-light md:text-3xl">{section.title[locale]}</h2><div><p className="max-w-xl leading-8 text-black/70 dark:text-white/75">{section.body[locale]}</p>{section.source && <a className="mt-3 inline-block text-sm underline underline-offset-4" href={section.source.url} dir="ltr">{section.source.label} </a>}</div></div>;
             return section.href ? <Link key={section.title.en} href={`/${locale}/${section.href}/`} className="group block hover:opacity-55">{row}</Link> : <div key={section.title.en}>{row}</div>;
           })}
         </div>
