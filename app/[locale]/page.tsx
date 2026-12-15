@@ -1,3 +1,4 @@
+import { HomeIntro } from "@/components/home-intro";
 import { ScrollGallery } from "@/components/scroll-gallery";
 import { HomeIntroduction, HomeExhibitions, HomeContact, HomeFooter } from "@/components/home-sections";
 import { HeroSlideshow } from "@/components/hero-slideshow";
@@ -20,6 +21,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <main className="min-h-screen bg-paper text-ink dark:bg-night dark:text-white">
+      <HomeIntro />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div className="relative">
         <SiteHeader locale={locale} overlay />

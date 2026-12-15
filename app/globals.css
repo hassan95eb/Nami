@@ -646,3 +646,44 @@ header.absolute .theme-toggle { background: #101b2c99; color: #fff; border-color
   .cv-node { transition: none; }
   .cv-card { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+html:has(#home-intro[open]) { overflow: hidden; }
+#home-intro[open] {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: #0b1628;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  animation: intro-out .5s ease 4.5s forwards;
+}
+#home-intro::backdrop { background: transparent; }
+#home-intro span {
+  font: normal clamp(1.35rem, 5vw, 2.6rem) Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  padding-left: .22em;
+  animation: intro-in 1s ease-out both;
+}
+#home-intro::after {
+  content: "";
+  width: 8rem;
+  height: 1px;
+  background: #c9b17c;
+  animation: intro-line 4.5s ease-in-out both;
+}
+@keyframes intro-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes intro-line { from { transform: scaleX(0); } }
+@keyframes intro-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  #home-intro[open], #home-intro span, #home-intro::after { animation: none; }
+}

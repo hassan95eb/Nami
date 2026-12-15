@@ -59,6 +59,18 @@ export function HeroSlideshow({ locale }: { locale: Locale }) {
     swiperRef.current = swiper;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setReducedMotion(reduceMotion);
+    const intro = document.querySelector<HTMLDialogElement>("#home-intro[open]");
+    if (intro && !reduceMotion) {
+      swiper.autoplay.stop();
+      swiper.keyboard.disable();
+      intro.addEventListener("close", () => {
+        if (swiper.destroyed) return;
+        swiper.keyboard.enable();
+        setReducedMotion(false);
+        swiper.autoplay.start();
+        setPlaying(true);
+      }, { once: true });
+    }
     if (reduceMotion) {
       swiper.params.speed = 0;
       swiper.autoplay.stop();
@@ -115,6 +127,7 @@ export function HeroSlideshow({ locale }: { locale: Locale }) {
             {slides.map((slide, index) => (
               <SwiperSlide key={slide.image}>
                 <Image
+                  style={{ background: `center / cover url(${slide.poster})` }}
                   src={(active === index || outgoing === index) && playing && !reducedMotion ? `${slide.image}?v=single-play` : slide.poster}
                   alt={slide.alt[locale]}
                   fill
