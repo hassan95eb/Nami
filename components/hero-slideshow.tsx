@@ -46,6 +46,7 @@ const slides = [
 ];
 
 export function HeroSlideshow({ locale }: { locale: Locale }) {
+  const waitingForHero = useRef(false);
   const swiperRef = useRef<SwiperInstance | null>(null);
   const [active, setActive] = useState(0);
   const [outgoing, setOutgoing] = useState<number | null>(null);
@@ -67,7 +68,8 @@ export function HeroSlideshow({ locale }: { locale: Locale }) {
         if (swiper.destroyed) return;
         swiper.keyboard.enable();
         setReducedMotion(false);
-        swiper.autoplay.start();
+        waitingForHero.current = true;
+        swiper.once("slideChange", resumeAfterHero);
         setPlaying(true);
       }, { once: true });
     }
@@ -78,9 +80,21 @@ export function HeroSlideshow({ locale }: { locale: Locale }) {
     setPlaying(swiper.autoplay.running);
   }
 
+  function resumeAfterHero() {
+    const swiper = swiperRef.current;
+    if (!waitingForHero.current || !swiper || swiper.destroyed) return;
+    waitingForHero.current = false;
+    swiper.autoplay.start();
+  }
+
   function toggleAutoplay() {
     const swiper = swiperRef.current;
     if (!swiper || swiper.destroyed) return;
+    if (waitingForHero.current) {
+      waitingForHero.current = false;
+      setPlaying(false);
+      return;
+    }
     if (swiper.autoplay.running) swiper.autoplay.stop();
     else {
       setReducedMotion(false);
@@ -127,6 +141,8 @@ export function HeroSlideshow({ locale }: { locale: Locale }) {
             {slides.map((slide, index) => (
               <SwiperSlide key={slide.image}>
                 <Image
+                  onLoad={index === 0 && playing && !reducedMotion ? resumeAfterHero : undefined}
+                  onError={index === 0 && playing && !reducedMotion ? resumeAfterHero : undefined}
                   style={{ background: `center / cover url(${slide.poster})` }}
                   src={(active === index || outgoing === index) && playing && !reducedMotion ? `${slide.image}?v=single-play` : slide.poster}
                   alt={slide.alt[locale]}
