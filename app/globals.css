@@ -95,7 +95,7 @@ html[lang="fa"] .display-title { font-family: var(--font-persian); font-stretch:
 .hero-shade {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 2;
   pointer-events: none;
   background:
     linear-gradient(180deg, #03081188 0%, transparent 28%, #03081188 100%),
@@ -664,7 +664,9 @@ html:has(#home-intro[open]) { overflow: hidden; }
   align-items: center;
   justify-content: center;
   gap: 1.6rem;
-  animation: intro-out .5s ease 4.5s forwards;
+}
+#home-intro[open].leaving {
+  animation: intro-out .35s ease forwards;
 }
 #home-intro::backdrop { background: transparent; }
 #home-intro span {
@@ -679,11 +681,11 @@ html:has(#home-intro[open]) { overflow: hidden; }
   width: 8rem;
   height: 1px;
   background: #c9b17c;
-  animation: intro-line 4.5s ease-in-out both;
+  transform: scaleX(var(--progress, 0));
+  transition: transform .25s ease;
 }
 @keyframes intro-in { from { opacity: 0; transform: translateY(8px); } }
-@keyframes intro-line { from { transform: scaleX(0); } }
 @keyframes intro-out { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  #home-intro[open], #home-intro span, #home-intro::after { animation: none; }
+  #home-intro[open].leaving, #home-intro span, #home-intro::after { animation: none; transition: none; }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/photo";
 import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { artworks } from "@/lib/content";

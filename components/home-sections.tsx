@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/photo";
 import Link from "next/link";
 import { ExhibitionReveal } from "@/components/exhibition-reveal";
 import { SocialIcon } from "@/components/social-icon";

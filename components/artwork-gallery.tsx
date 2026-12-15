@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/photo";
 import { useEffect, useRef, useState } from "react";
 import { content, type Artwork } from "@/lib/content";
 import type { Locale } from "@/lib/site";
@@ -53,7 +53,7 @@ export function ArtworkGallery({ locale, artworks }: { locale: Locale; artworks:
             <button type="button" autoFocus className="artwork-viewer-button" onClick={() => setSelectedIndex(null)}>{t.close}<span aria-hidden="true">×</span></button>
           </div>
           <div className="artwork-viewer-stage" onClick={(event) => { if (event.target === event.currentTarget) setSelectedIndex(null); }}>
-            {selected && <Image src={selected.image} alt={`${t.image} ${selectedIndex! + 1}`} width={400} height={600} sizes="100vw" className="artwork-viewer-image" priority />}
+            {selected && <Image src={selected.image} alt={`${t.image} ${selectedIndex! + 1}`} width={400} height={600} sizes="100vw" className="artwork-viewer-image" preload />}
           </div>
           <div className="artwork-viewer-navigation">
             <button type="button" className="artwork-viewer-button" disabled={selectedIndex === 0} onClick={() => move(-1)}>{t.previous}</button>

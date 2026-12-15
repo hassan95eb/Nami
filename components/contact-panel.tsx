@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/photo";
 import type { FormEvent } from "react";
 import type { Locale } from "@/lib/site";
 

@@ -1,0 +1,109 @@
+{
+  "/images/hero/artist-at-work.jpg": {
+    "base": "/media/v1/artist-at-work",
+    "widths": [
+      640,
+      960
+    ],
+    "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAQCdASoQAAkAAwBSJZQAD48LQUbQQAD+8HuNhtfuAXE75XopH7Ka+RTZ8EyRj5zeltp4zQdhbKxDnLJ7Vya+K6VltFq/Pg9DoHCknBRpWGGhSccATRuiEdSAAA=="
+  },
+  "/images/hero/hands-in-creation.jpg": {
+    "base": "/media/v1/hands-in-creation",
+    "widths": [
+      640,
+      960
+    ],
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAkAAwBSJZQCsAEQE/IUe50AAP7tDeF2Vkaeym4xBfqiw62RExLIa7vj9y9kNTB0f9BZIG5JKUTP/b51a+AA"
+  },
+  "/images/hero/sculpture-details.jpg": {
+    "base": "/media/v1/sculpture-details",
+    "widths": [
+      640,
+      960
+    ],
+    "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAQCdASoQAAkAAwBSJQBOgBa16bGAAP72RrMcsUflemghbkBf7IBEdfChsbt8lHXcJy20S6X1+RGWwhj6mgdEP3q23wucYClIzvMSSGYM+PX4AAA="
+  },
+  "/images/selected-works/sculpture-01.jpg": {
+    "base": "/media/v1/sculpture-01",
+    "widths": [
+      400
+    ],
+    "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAQBACdASoQABgAPt1apkyopSOiMAgBEBuJZwC7IBgDHVUoeH1V3QcoAAD+02C3ctV110zaevHDpDemYd4mve41+VzqoUt/ZZTgwbvDml12HSq3oDYdjapHv4FMHRLwQUWmqakMPbtHV/0NDLsnNBIyTIRsbRjkq1sf3LqWztDWZiHDgAA="
+  },
+  "/images/selected-works/sculpture-02.jpg": {
+    "base": "/media/v1/sculpture-02",
+    "widths": [
+      400
+    ],
+    "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoQABgAPt1apkyopSOiMAgBEBuJZQAAN9mUk7Z5A3CVKYQAAP5+cpab59MyB9N+B5of3dGal1hOu2Q+bFeoH9dg7vCfxAl/mYaasxVOtZlZE0dE/Kw5UsxnfD0ElXjcfYAAAA=="
+  },
+  "/images/selected-works/sculpture-03.jpg": {
+    "base": "/media/v1/sculpture-03",
+    "widths": [
+      400
+    ],
+    "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADwAwCdASoQABgAPt1apkyopSOiMAgBEBuJZwAAWm0J1Bq61jkbWmwAAP3vo+WW3y8YU291oWX1mwVKThYjY/BdGuSyV0e02/n0lPYpzsjUhbMXNy7oqSYajbNctwShjZxBNOZC9uDIMersjf82TLS4RGNT+2gJWh4Rl17lquvqcwAA"
+  },
+  "/images/selected-works/sculpture-04.jpg": {
+    "base": "/media/v1/sculpture-04",
+    "widths": [
+      400
+    ],
+    "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAADQBACdASoQABgAPt1cp0yopSOiMAgBEBuJZACdMoR4N1/AT/JxI1IAHaitefZWAAD+6iEpVmFFP6/LjREPr77CRmyt0uGcmpzjbNS1o9XpTBpAJvhq/1g2ACgW7mYCwhl2C8TA8SDLB/sX+2MawEE441vOhOZ2ukr/YeLz1zWvovyTpxKsIeOZNzLf1YtJJieutZ0UPGNQ6hT566/HYdNFU19BcI+74AA="
+  },
+  "/images/selected-works/sculpture-05.jpg": {
+    "base": "/media/v1/sculpture-05",
+    "widths": [
+      400
+    ],
+    "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAACQBACdASoQABgAPt1apkyopSOiMAgBEBuJZQC7AYwmtanvlt5jkuPhX4/6GwAA/ql/O0gFiROsFz1ZIQIfMvQnO6A4au5ht6k/nwYHre31JPE28Ra3SNGkjsZdh0E3sQLPEg0u97070Io2TO9fNxuz5G+7RILgqU0MnfBSBoh3RuL+z2TqAAAA"
+  },
+  "/images/selected-works/sculpture-06.jpg": {
+    "base": "/media/v1/sculpture-06",
+    "widths": [
+      400
+    ],
+    "blur": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADwAwCdASoQABgAPt1apkyopSOiMAgBEBuJQBibMXhOFpmDgWVM0xuoAPKdxC+uOcF+DenUnsNvbOBWWrkRvZcV5+4ucyXVE/Ijyt9/7crSR2dRK7n/g5+AyDw0mOo5ov+bhvN6lMq2tD477C9M4I8M4ncY+mflyU2Uh8dwWMuEthTvfoXx5HV8q4vnQ9cZgDIUtbrSBpwAAA=="
+  },
+  "/images/about/event.jpg": {
+    "base": "/media/v1/event",
+    "widths": [
+      640,
+      960,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAQAgCdASoQABAAAwBSJbACdAEW07nDPoAAAP7wrvwvf1tvFNFm4LWPq79yZvpMJ9msIfTojWn8TIV4HgrU8ly2u4ub2ZmxvYn1Pu9dLg+Ah3Y97kire6ASfK2SfBz8ZoJ3F9fNc7kig7qVF10PWX6htEb8GdUHr4dcw2XhhdOvJFKQwAA="
+  },
+  "/images/about/exhibition.jpg": {
+    "base": "/media/v1/exhibition",
+    "widths": [
+      400
+    ],
+    "blur": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAABQBACdASoQABgAPt1apkyopSOiMAgBEBuJQBOgMWvRTZUl1C7PFjqbH+rAAP3hnxs4Qd5FSEIwZ676KU2JZXvgSIOFxZ7xQfjklwP0lIo31qMQah8WCYjmrDkg2UfizoYssg3nVZVuVpuXVT3L0tN4NRw5u7iMy1eT1131V/u097Zy3bX/9Z33rlgpYU/LS/RgQf24F/fLcgnaIqJUqt9WxrOuxwTlm0HZL+YeRCoVLamiA5v31pVLquDp3TDBYTL0Iqq/AAA="
+  },
+  "/images/about/gallery.jpg": {
+    "base": "/media/v1/gallery",
+    "widths": [
+      640,
+      960,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQAAoAAwBSJaQAD49vPX66ilIAAP7KNNk/PjJeiqJHAN1/lRc6axA733vRj1XPAvPwhCPxnsTYuJSYmfgnxN7UccIo+PlHZrJsbRCY5yhIXETubgAAAA=="
+  },
+  "/images/about/portrait.jpg": {
+    "base": "/media/v1/portrait",
+    "widths": [
+      640,
+      960,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQAgCdASoQAAwAAwBSJQBOgMXc7Wo7/ohVPwAA/qxPh9+JihGSNvoAbezU8eS5ps7RyNZwoHWism4Ns9/ZrZXuICE4qINSTAJrO2Mr9nbZOVNGfXRAJlYfYYgc/Bd+vNnbeEs/aY8gS0AA"
+  },
+  "/images/about/sculptures.jpg": {
+    "base": "/media/v1/sculptures",
+    "widths": [
+      400
+    ],
+    "blur": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAABwBACdASoQABgAPt1apkyopSOiMAgBEBuJQBOmUAS2AyuO3/fI4HONXVx+CAD9dwVDx4yfsjVYwl0+sJr66oQ1pjnaUBr/JB4Dh1I6vznPG5ko6T4gSy2NuEOKurg39NeQBORIGrY6AELzkMpufn7Gk17uKnIpM+3I64GYbVZ4maBFNlnxzGDoUdSbTjOJ+xLL737h/ILvnzr/IzjCGTpy2eTgvKExnmenDq2VF+u5yXp+aihd4ToZN2ZHa3ciAAA="
+  }
+}

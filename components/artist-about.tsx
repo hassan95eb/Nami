@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/photo";
 import Link from "next/link";
 import { navItems } from "@/lib/content";
 import { getPage } from "@/lib/pages";

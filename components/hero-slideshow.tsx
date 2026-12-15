@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/photo";
 import { DepthSection } from "@/components/depth-section";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Swiper as SwiperInstance } from "swiper";
-import { Autoplay, EffectFade, A11y, Keyboard } from "swiper/modules";
+import { EffectFade, A11y, Keyboard } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/effect-fade";
@@ -14,7 +14,7 @@ import type { Locale } from "@/lib/site";
 
 const slides = [
   {
-    image: "/images/hero/artist-at-work.gif",
+    image: "/media/v1/artist-at-work",
     poster: "/images/hero/artist-at-work.jpg",
     title: { fa: "پریسا نامی", en: "PARISA NAMI", tr: "PARISA NAMI" },
     eyebrow: { fa: "هنرمند و مجسمه‌ساز", en: "ARTIST & SCULPTOR", tr: "SANATÇI & HEYKELTIRAŞ" },
@@ -24,7 +24,7 @@ const slides = [
     cta: { fa: "آشنایی با هنرمند", en: "Meet the artist", tr: "Sanatçıyı tanıyın" },
   },
   {
-    image: "/images/hero/hands-in-creation.gif",
+    image: "/media/v1/hands-in-creation",
     poster: "/images/hero/hands-in-creation.jpg",
     title: { fa: "لحظهٔ خلق", en: "IN THE MAKING", tr: "YARATIM ANI" },
     eyebrow: { fa: "از دست‌ها تا فرم", en: "FROM HANDS TO FORM", tr: "ELLERDEN BİÇİME" },
@@ -34,7 +34,7 @@ const slides = [
     cta: { fa: "کشف آثار", en: "Explore the works", tr: "Eserleri keşfet" },
   },
   {
-    image: "/images/hero/sculpture-details.gif",
+    image: "/media/v1/sculpture-details",
     poster: "/images/hero/sculpture-details.jpg",
     title: { fa: "جانِ اثر", en: "A CLOSER LOOK", tr: "YAKINDAN BAKIŞ" },
     eyebrow: { fa: "در دل جزئیات", en: "THE ART OF DETAIL", tr: "AYRINTININ SANATI" },
@@ -46,67 +46,80 @@ const slides = [
 ];
 
 export function HeroSlideshow({ locale }: { locale: Locale }) {
-  const waitingForHero = useRef(false);
   const swiperRef = useRef<SwiperInstance | null>(null);
+  const videos = useRef<(HTMLVideoElement | null)[]>([]);
   const [active, setActive] = useState(0);
-  const [outgoing, setOutgoing] = useState<number | null>(null);
-  const [playing, setPlaying] = useState(true);
-  const [reducedMotion, setReducedMotion] = useState(true);
+  const [visible, setVisible] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const isPersian = locale === "fa";
-  const current = slides[active % slides.length];
+  const current = slides[active];
   const nextLabel = { fa: "اسلاید بعدی", en: "Next slide", tr: "Sonraki slayt" }[locale];
 
   function connectSwiper(swiper: SwiperInstance) {
     swiperRef.current = swiper;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setReducedMotion(reduceMotion);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setPlaying(!reduced);
     const intro = document.querySelector<HTMLDialogElement>("#home-intro[open]");
-    if (intro && !reduceMotion) {
-      swiper.autoplay.stop();
-      swiper.keyboard.disable();
-      intro.addEventListener("close", () => {
-        if (swiper.destroyed) return;
-        swiper.keyboard.enable();
-        setReducedMotion(false);
-        waitingForHero.current = true;
-        swiper.once("slideChange", resumeAfterHero);
-        setPlaying(true);
-      }, { once: true });
-    }
-    if (reduceMotion) {
+    if (reduced) {
       swiper.params.speed = 0;
-      swiper.autoplay.stop();
+      intro?.dispatchEvent(new Event("motion-ready"));
     }
-    setPlaying(swiper.autoplay.running);
+    const poster = swiper.el.querySelector("img");
+    const posterReady = () => intro?.dispatchEvent(new Event("poster-ready"));
+    poster?.decode().then(posterReady, posterReady);
+    if (!intro) return setVisible(true);
+    swiper.keyboard.disable();
+    intro.addEventListener("close", () => {
+      if (swiper.destroyed) return;
+      swiper.keyboard.enable();
+      setVisible(true);
+    }, { once: true });
   }
 
-  function resumeAfterHero() {
-    const swiper = swiperRef.current;
-    if (!waitingForHero.current || !swiper || swiper.destroyed) return;
-    waitingForHero.current = false;
-    swiper.autoplay.start();
-  }
-
-  function toggleAutoplay() {
-    const swiper = swiperRef.current;
-    if (!swiper || swiper.destroyed) return;
-    if (waitingForHero.current) {
-      waitingForHero.current = false;
-      setPlaying(false);
-      return;
+  useEffect(() => {
+    if (!playing) return;
+    const video = videos.current[active];
+    const next = videos.current[(active + 1) % slides.length];
+    if (!video || !next) return;
+    const abort = new AbortController();
+    const { signal } = abort;
+    const prepare = (clip: HTMLVideoElement) => new Promise<void>((resolve) => {
+      if (clip.readyState >= 4 || clip.error) return resolve();
+      const done = () => { clearTimeout(timer); resolve(); };
+      const timer = window.setTimeout(done, 10000);
+      signal.addEventListener("abort", done, { once: true });
+      clip.addEventListener("canplaythrough", done, { signal });
+      clip.addEventListener("error", done, { signal });
+      if (!clip.src) {
+        const ext = clip.canPlayType('video/webm; codecs="vp9"') ? "webm" : "mp4";
+        clip.src = clip.dataset.base + "." + ext;
+      }
+    });
+    let timer: number | undefined;
+    async function run(clip: HTMLVideoElement, upcoming: HTMLVideoElement) {
+      await prepare(clip);
+      if (signal.aborted) return;
+      if (!visible) {
+        document.querySelector("#home-intro")?.dispatchEvent(new Event("motion-ready"));
+        return;
+      }
+      if (clip.ended) clip.currentTime = 0;
+      void clip.play().catch(() => { /* Keep the poster if autoplay is blocked. */ });
+      const dwell = new Promise<void>(resolve => { timer = window.setTimeout(resolve, 3200); });
+      await Promise.all([dwell, prepare(upcoming)]);
+      if (!signal.aborted) swiperRef.current?.slideNext();
     }
-    if (swiper.autoplay.running) swiper.autoplay.stop();
-    else {
-      setReducedMotion(false);
-      swiper.autoplay.start();
-    }
-    setPlaying(swiper.autoplay.running);
-  }
+    void run(video, next);
+    return () => {
+      abort.abort();
+      clearTimeout(timer);
+      video.pause();
+    };
+  }, [active, playing, visible]);
 
   return (
     <DepthSection id="hero" className="hero-stage relative isolate overflow-hidden text-white" label={content[locale].home.heroTitle} roleDescription="carousel">
 
-      <div className="hero-shade" aria-hidden="true" />
       <div className="hero-layout mx-auto w-[min(88%,1600px)]" dir="ltr">
         <div key={active} className="hero-copy hero-copy-enter relative z-10" dir={isPersian ? "rtl" : "ltr"}>
           <p className="text-xs font-medium uppercase tracking-[.2em] text-white/65">{current.eyebrow[locale]}</p>
@@ -121,37 +134,32 @@ export function HeroSlideshow({ locale }: { locale: Locale }) {
         </div>
 
         <div className="hero-visual">
+          <div className="hero-shade" aria-hidden="true" />
           <Swiper
             dir="ltr"
             className="hero-swiper h-full w-full"
-            modules={[Autoplay, EffectFade, A11y, Keyboard]}
+            modules={[EffectFade, A11y, Keyboard]}
             keyboard={{ enabled: true, onlyInViewport: true }}
             effect="fade"
             fadeEffect={{ crossFade: true }}
             speed={1000}
             loop
-            autoplay={{ delay: 3200, waitForTransition: false, disableOnInteraction: false }}
             onSwiper={connectSwiper}
-            onRealIndexChange={(swiper) => {
-              setOutgoing(active);
-              setActive(swiper.realIndex % slides.length);
+            onRealIndexChange={swiper => {
+              const target = videos.current[swiper.realIndex];
+              if (target) target.currentTime = 0;
+              setActive(swiper.realIndex);
             }}
-            onSlideChangeTransitionEnd={() => setOutgoing(null)}
           >
             {slides.map((slide, index) => (
               <SwiperSlide key={slide.image}>
-                <Image
-                  onLoad={index === 0 && playing && !reducedMotion ? resumeAfterHero : undefined}
-                  onError={index === 0 && playing && !reducedMotion ? resumeAfterHero : undefined}
-                  style={{ background: `center / cover url(${slide.poster})` }}
-                  src={(active === index || outgoing === index) && playing && !reducedMotion ? `${slide.image}?v=single-play` : slide.poster}
-                  alt={slide.alt[locale]}
-                  fill
-                  unoptimized
-                  preload={index === 0}
-                  sizes="100vw"
-                  className="hero-motion-image object-cover"
-                />
+                <Image src={slide.poster} alt={slide.alt[locale]} fill preload={index === 0}
+                  sizes="100vw" className="hero-motion-image object-cover" />
+                <video ref={el => { videos.current[index] = el; }}
+                  data-base={slide.image} preload="auto" muted playsInline aria-hidden="true"
+                  className="hero-motion-image absolute inset-0 size-full object-cover opacity-0"
+                  onPlaying={e => e.currentTarget.classList.remove("opacity-0")}
+                  onError={e => e.currentTarget.classList.add("opacity-0")} />
               </SwiperSlide>
             ))}
           </Swiper>
@@ -170,7 +178,7 @@ export function HeroSlideshow({ locale }: { locale: Locale }) {
           <button type="button" onClick={() => swiperRef.current?.slideNext()} aria-label={nextLabel} title={nextLabel} className="hero-slide-next grid size-11 shrink-0 place-items-center rounded-full border border-white/30 transition hover:border-white hover:bg-white hover:text-[#0b1628]">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-5"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
-          <button type="button" onClick={toggleAutoplay} aria-label={playing ? labels[locale].pause : labels[locale].play} className="grid size-11 shrink-0 place-items-center rounded-full border border-white/25 text-xs transition hover:bg-white/10">
+          <button type="button" onClick={() => setPlaying(value => !value)} aria-label={playing ? labels[locale].pause : labels[locale].play} className="grid size-11 shrink-0 place-items-center rounded-full border border-white/25 text-xs transition hover:bg-white/10">
             <span aria-hidden="true">{playing ? "Ⅱ" : "▶"}</span>
           </button>
         </div>
