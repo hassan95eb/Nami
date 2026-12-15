@@ -23,11 +23,9 @@ npm run build
 - `/en/` نسخهٔ انگلیسی
 - `/tr/` نسخهٔ ترکی
 
-برای canonical، sitemap و `hreflang` صحیح روی دامنهٔ نهایی، متغیر زیر را در Vercel تنظیم کنید. اگر تنظیم نشود، آدرس Production پروژهٔ Vercel به‌صورت خودکار استفاده می‌شود:
+- `/tr/` نسخهٔ ترکی
 
-```bash
-NEXT_PUBLIC_SITE_URL=https://your-domain.com
-```
+دامنهٔ مرجع سایت در `lib/site.ts` تعریف شده است.
 
 اطلاعات متنی و تصاویر مجسمه‌ها در `lib/content.ts` و محتوای صفحات در `lib/pages.ts` قرار دارند. صفحهٔ `/[locale]/portfolio/` عکس‌های موجود در `public/images/selected-works/` را نمایش می‌دهد. نام مجموعه یا دستهٔ هنری جدید فقط بر اساس محتوای تأییدشدهٔ هنرمند اضافه شود.
 

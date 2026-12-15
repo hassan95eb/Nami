@@ -7,18 +7,13 @@ export function isLocale(value: string): value is Locale {
   return locales.includes(value as Locale);
 }
 
-export const siteUrl = (() => {
-  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
-  if (explicit) return explicit.replace(/\/$/, "");
-  const vercelProductionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  if (vercelProductionUrl) return `https://${vercelProductionUrl}`;
-  return "http://localhost:3000";
-})();
+export const siteUrl = "https://www.parisanami.com";
+export const shareImage = siteUrl + "/images/hero/parisa-nami-sculptures.jpg";
 
 export function localeUrl(locale: Locale, path = "") {
   return `${siteUrl}/${locale}${path}`;
 }
 
 export function languageAlternates(path: string) {
-  return Object.fromEntries(locales.map((locale) => [locale, localeUrl(locale, path)]));
+  return { ...Object.fromEntries(locales.map((locale) => [locale, localeUrl(locale, path)])), "x-default": localeUrl("en", path) };
 }

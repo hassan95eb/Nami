@@ -10,7 +10,7 @@ import { ArtworkGallery } from "@/components/artwork-gallery";
 import { SiteHeader } from "@/components/site-header";
 import { artworks, content, labels, sitePaths } from "@/lib/content";
 import { getPage } from "@/lib/pages";
-import { isLocale, languageAlternates, localeUrl, locales, openGraphLocales, type Locale } from "@/lib/site";
+import { isLocale, languageAlternates, localeUrl, locales, openGraphLocales, shareImage, siteUrl, type Locale } from "@/lib/site";
 
 type Params = { locale: string; slug: string[] };
 
@@ -24,12 +24,14 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const path = slug.join("/");
   const page = getPage(path);
   if (!page) return {};
-  const title = `${page.title[locale]} | ${content[locale].artist}`;
+  const heading = path === "about" ? { fa: "زندگی‌نامه", en: "Biography", tr: "Biyografi" }[locale] : page.title[locale];
+  const title = `${heading} | ${content[locale].artist}`;
   const description = page.intro[locale];
   return {
     title, description,
     alternates: { canonical: localeUrl(locale, `/${path}/`), languages: languageAlternates(`/${path}/`) },
-    openGraph: { title, description, locale: openGraphLocales[locale], url: localeUrl(locale, `/${path}/`) },
+    twitter: { card: "summary_large_image", title, description, images: [shareImage] },
+    openGraph: { images: [shareImage], type: "website", siteName: content[locale].artist, title, description, locale: openGraphLocales[locale], url: localeUrl(locale, `/${path}/`) },
   };
 }
 
@@ -45,6 +47,15 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
 
   return (
     <main className="min-h-screen bg-paper text-ink dark:bg-night dark:text-white">
+      {isPortfolio && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "ImageGallery",
+        name: page.title[locale],
+        inLanguage: locale,
+        url: localeUrl(locale, "/portfolio/"),
+        about: { "@id": siteUrl + "/#artist", "@type": "Person", name: t.artist },
+        image: artworks.map(({ image }) => siteUrl + image),
+      }).replace(/</g, "\\u003c") }} />}
       <SiteHeader locale={locale} path={`/${path}/`} />
       {path !== "contact" && path !== "about" && <header className={isPortfolio ? "portfolio-heading" : "mx-auto w-[min(92%,1440px)] pb-20 pt-20 md:pb-28 md:pt-28"}>
         <p className="section-label">{locale === "tr" ? page.turkishEyebrow : page.eyebrow}</p>

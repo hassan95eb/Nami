@@ -3,7 +3,7 @@ import { HomeIntroduction, HomeExhibitions, HomeContact, HomeFooter } from "@/co
 import { HeroSlideshow } from "@/components/hero-slideshow";
 import { SiteHeader } from "@/components/site-header";
 import { content } from "@/lib/content";
-import { isLocale, localeUrl, locales, type Locale } from "@/lib/site";
+import { isLocale, localeUrl, locales, siteUrl, type Locale } from "@/lib/site";
 
 export function generateStaticParams() { return locales.map((locale) => ({ locale })); }
 
@@ -11,7 +11,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale: value } = await params;
   const locale: Locale = isLocale(value) ? value : "fa";
   const t = content[locale];
-  const jsonLd = { "@context": "https://schema.org", "@type": "Person", name: t.artist, url: localeUrl(locale, "/"), mainEntityOfPage: localeUrl(locale, "/") };
+  const jsonLd = { "@context": "https://schema.org", "@type": "Person", name: t.artist,
+    "@id": siteUrl + "/#artist",
+    image: siteUrl + "/images/about/portrait.jpg",
+    description: t.description,
+    jobTitle: { fa: "مجسمه‌ساز و نقاش", en: "Sculptor and painter", tr: "Heykeltıraş ve ressam" }[locale],
+    url: localeUrl(locale, "/"), mainEntityOfPage: localeUrl(locale, "/") };
 
   return (
     <main className="min-h-screen bg-paper text-ink dark:bg-night dark:text-white">
