@@ -2,7 +2,7 @@
 
 import Image from "@/components/photo";
 import Link from "next/link";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { artworks } from "@/lib/content";
 import type { Locale } from "@/lib/site";
 
@@ -16,7 +16,7 @@ export function ScrollGallery({ locale }: { locale: Locale }) {
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const distanceRef = useRef(0);
+  const [selected, setSelected] = useState(0);
   const t = copy[locale];
 
   useEffect(() => {
@@ -25,63 +25,82 @@ export function ScrollGallery({ locale }: { locale: Locale }) {
     const track = trackRef.current;
     if (!section || !viewport || !track) return;
     const cards = Array.from(track.querySelectorAll<HTMLElement>(".scroll-gallery-card"));
-    const images = cards.map((card) => card.querySelector("img"));
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const flat = matchMedia("(prefers-reduced-motion: reduce), (max-height: 540px)");
     let frame = 0;
-    let target = 0;
-    let position: number | null = null;
-    let lastTime = 0;
-    const render = (time: number) => {
+    let distance = 0;
+    let last = -1;
+    let active = false;
+
+    function render() {
       frame = 0;
-      const delta = lastTime ? Math.min(50, time - lastTime) : 16.67;
-      lastTime = time;
-      const current = position ?? target;
-      position = motion.matches ? target : current + (target - current) * (1 - Math.exp(-delta / 85));
-      if (Math.abs(target - position) < .0001) position = target;
-      track.style.transform = `translate3d(${-position * distanceRef.current}px, 0, 0)`;
-      section.style.setProperty("--gallery-progress", String(position));
-      const focus = position * (cards.length - 1);
+      if (!section || !track || flat.matches || !distance) return;
+      const progress = Math.min(1, Math.max(0, -section.getBoundingClientRect().top / distance));
+      if (progress === last) return;
+      last = progress;
+      const step = progress * (cards.length - 1);
+      // Ease through each frame without making the track lag behind the finger.
+      const fraction = step % 1;
+      const focus = step - .075 * Math.sin(2 * Math.PI * fraction);
+      const position = focus * distance / (cards.length - 1);
+      track.style.transform = `translate3d(${-position}px,0,0)`;
+      section.style.setProperty("--gallery-progress", String(progress));
+      setSelected(Math.round(step));
       cards.forEach((card, index) => {
-        const offset = Math.max(-2, Math.min(2, index - focus));
+        const offset = index - focus;
         const depth = Math.min(1, Math.abs(offset));
-        card.style.transform = motion.matches ? "none" :
-          `perspective(950px) translate3d(0, ${depth * 45}px, ${85 - depth * 330}px) rotateY(${-offset * 38}deg) rotateX(${depth * 11}deg) rotateZ(${offset * 3}deg) scale(${1 - depth * .12})`;
-        card.style.opacity = String(1 - depth * .4);
+        const tilt = Math.max(-1.5, Math.min(1.5, offset));
+        card.style.transform = `perspective(1050px) translate3d(0,${depth * 12}px,${-depth * 105}px) rotateY(${-tilt * 22}deg)`;
+        card.style.opacity = String(1 - depth * .32);
         card.style.setProperty("--card-depth", String(depth));
-        card.style.setProperty("--card-shadow-x", `${-offset * 16}px`);
         card.style.zIndex = String(Math.round((2 - depth) * 10));
-        if (images[index]) images[index]!.style.transform = motion.matches ? "none" : `scale(${1 - depth * .04})`;
       });
-      if (position !== target) frame = requestAnimationFrame(render);
-      else lastTime = 0;
-    };
-    const onScroll = () => {
-      target = distanceRef.current ? Math.min(1, Math.max(0, -section.getBoundingClientRect().top / distanceRef.current)) : 0;
-      if (!frame) frame = requestAnimationFrame(render);
+    }
+    const schedule = () => {
+      if (active && !frame) frame = requestAnimationFrame(render);
     };
     const measure = () => {
-      distanceRef.current = cards.length > 1 ? cards[cards.length - 1].offsetLeft - cards[0].offsetLeft : 0;
-      section.style.setProperty("--gallery-distance", `${distanceRef.current}px`);
-      onScroll();
+      last = -1;
+      distance = flat.matches ? 0 : cards[cards.length - 1].offsetLeft - cards[0].offsetLeft;
+      section.style.setProperty("--gallery-distance", `${distance}px`);
+      if (flat.matches) {
+        track.style.removeProperty("transform");
+        cards.forEach(card => card.removeAttribute("style"));
+      }
+      schedule();
     };
+    const visibility = new IntersectionObserver(([entry]) => {
+      active = entry.isIntersecting;
+      schedule();
+    }, { rootMargin: "250px" });
     const observer = new ResizeObserver(measure);
+    visibility.observe(section);
     observer.observe(viewport);
     observer.observe(track);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    motion.addEventListener("change", onScroll);
+    window.addEventListener("scroll", schedule, { passive: true });
+    flat.addEventListener("change", measure);
     measure();
     return () => {
       observer.disconnect();
-      motion.removeEventListener("change", onScroll);
-      window.removeEventListener("scroll", onScroll);
-      if (frame) cancelAnimationFrame(frame);
+      visibility.disconnect();
+      flat.removeEventListener("change", measure);
+      window.removeEventListener("scroll", schedule);
+      cancelAnimationFrame(frame);
     };
   }, []);
+
+  function choose(index: number) {
+    const section = sectionRef.current;
+    const sticky = viewportRef.current?.parentElement;
+    if (!section || !sticky) return;
+    const travel = section.offsetHeight - sticky.offsetHeight;
+    const start = window.scrollY + section.getBoundingClientRect().top;
+    window.scrollTo({ top: start + travel * index / (artworks.length - 1), behavior: "smooth" });
+  }
 
   return (
     <section ref={sectionRef} className="scroll-gallery" style={{ "--gallery-steps": artworks.length - 1 } as CSSProperties} aria-labelledby="selected-works-title">
       <div className="scroll-gallery-sticky">
-        <div className="scroll-gallery-heading mx-auto w-[min(88%,1600px)]">
+        <div className="scroll-gallery-heading mx-auto w-[min(88%,1280px)]">
           <div>
             <p className="section-label">{t.label}</p>
             <h2 id="selected-works-title" className="mt-3 text-3xl font-light sm:text-5xl">{t.title}</h2>
@@ -90,18 +109,25 @@ export function ScrollGallery({ locale }: { locale: Locale }) {
         </div>
         <div ref={viewportRef} className="scroll-gallery-viewport" dir="ltr">
           <div ref={trackRef} className="scroll-gallery-track">
-            {artworks.map((art, index) => (
+            {artworks.map(art => (
               <figure key={art.id} className="scroll-gallery-card">
                 <div className="scroll-gallery-image">
-                  <Image src={art.image} alt={`${t.image} ${index + 1}`} fill sizes="(max-width: 767px) 65vw, 400px" className="object-contain" />
+                  <Image src={art.image} alt={art.alt?.[locale] ?? t.details} fill sizes="(max-width: 767px) 65vw, 400px" className="object-contain" />
                 </div>
-
               </figure>
             ))}
           </div>
         </div>
-        <div className="scroll-gallery-footer mx-auto w-[min(88%,1600px)]">
-          <Link href={`/${locale}/portfolio/`} className="border-b border-current/30 pb-1 text-xs transition hover:opacity-60">{t.all}</Link>
+        <div className="scroll-gallery-footer mx-auto w-[min(88%,1280px)]">
+          <Link href={`/${locale}/portfolio/`} className="home-text-link">{t.all}</Link>
+          <div className="gallery-index" dir="ltr">
+            {artworks.map((art, i) => (
+              <button key={art.id} type="button" onClick={() => choose(i)}
+                aria-label={`${t.image} ${i + 1}`} title={art.alt?.[locale]} aria-current={selected === i ? "true" : undefined}>
+                {String(i + 1).padStart(2, "0")}
+              </button>
+            ))}
+          </div>
         </div>
         <div className="scroll-gallery-progress" aria-hidden="true"><span /></div>
       </div>

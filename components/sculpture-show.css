@@ -1,0 +1,109 @@
+.showcase {
+  --gold:#e2c18a;
+  position:relative; isolation:isolate; overflow:hidden;
+  background:#151412; color:#fffaf1;
+  height:clamp(650px,94svh,1060px);
+  display:flex; align-items:center; padding:60px 9vw 0;
+}
+.show-photo {
+  position:absolute; left:0; top:0; width:68%; height:100%; object-fit:cover;
+  z-index:-3; opacity:0; transition:opacity 1s, transform 1.6s ease-out;
+  transform:scale(1.055); object-position:center 45%;
+}
+.show-photo[data-shown=true] {opacity:1;transform:none}
+.show-majesty {object-position:center 21%}
+.show-current {object-position:center 31%}
+.showcase::before {
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:linear-gradient(0deg, #100f0eee, transparent 25%,transparent 74%,#0b0908ab),
+    linear-gradient(90deg,transparent 28%,#1514122e 43%,#151412 68%);
+}
+.grain-lines {position:absolute;right:-7%;height:113%;opacity:.22;color:var(--gold);z-index:-1}
+.show-copy {position:relative;width:43%;animation:show-rise .95s both}
+.show-kicker {display:flex;align-items:center;gap:18px;font:12px Arial;letter-spacing:.38em;color:var(--gold)}
+.show-kicker::before {content:"";width:55px;height:1px;background:currentColor}
+.showcase .show-copy h1 {font:normal clamp(62px,7.6vw,152px)/1.25 Georgia,serif;letter-spacing:-.05em;margin:18px 0 6px}
+html[lang=fa] .showcase .show-copy h1 {font:400 clamp(68px,8.4vw,160px)/1.42 var(--font-heading);letter-spacing:0}
+.show-copy p {font-size:clamp(18px,1.55vw,30px);font-weight:300;color:#e3dcd0}
+.show-actions,.show-actions a,.show-controls,.show-credit {display:flex;align-items:center}
+.show-actions {gap:32px;margin-top:46px;font-size:15px}
+.show-actions a {gap:13px;min-height:44px}
+.show-actions a+a {color:#dfd7c9;text-decoration:underline;text-underline-offset:8px;text-decoration-color:#ffffff55}
+.show-actions span,.show-controls button {
+  border:1px solid #ffffff75;border-radius:50%;width:48px;height:48px;
+  display:grid;place-items:center;font:24px Arial;transition:.35s;cursor:pointer
+}
+.show-actions span {color:var(--gold);border-color:var(--gold)}
+.show-actions a:hover span,.show-controls button:hover {background:var(--gold);color:#151412;border-color:var(--gold)}
+.show-controls,.show-credit {position:absolute;bottom:6%;height:48px}
+.show-controls {left:6%;gap:12px;font:14px Georgia;letter-spacing:.1em}
+.show-controls button+span {margin-left:16px}
+.show-controls span:last-child {opacity:.6}
+.show-track {height:1px;width:clamp(72px,9vw,180px);background:#fff5}
+.show-track i {display:block;height:2px;width:33.333%;background:var(--gold);transition:.65s}
+.show-credit {right:9%;gap:12px;font-size:18px}
+.show-credit small {font-size:13px;color:var(--gold)}
+.showcase:dir(ltr) .show-photo {left:auto;right:0}
+.showcase:dir(ltr)::before,.showcase:dir(ltr) .grain-lines {transform:scaleX(-1)}
+.showcase:dir(ltr) .grain-lines {left:-7%;right:auto}
+.showcase:dir(ltr) .show-credit {left:9%;right:auto}
+.showcase:dir(ltr) .show-controls {right:6%;left:auto}
+.sculpture-room {width:min(86%,1420px);margin:auto;--metal:#89622d}
+.dark .sculpture-room {--metal:#d8b680}
+.series-room {
+  padding:clamp(62px,7vw,132px) 0;display:grid;
+  grid-template-columns:1fr 1fr 2.1fr;gap:clamp(18px,2.5vw,48px);
+  border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent);
+}
+.series-room:nth-child(even) {grid-template-columns:2.1fr 1fr 1fr}
+.series-note {grid-column:span 2;align-self:center;max-width:32rem}
+.series-note span {display:block;direction:ltr;font:italic 20px Georgia;color:var(--metal)}
+.series-note:dir(rtl) span {text-align:right}
+.sculpture-room .series-note h2 {font-weight:400;font-size:clamp(36px,4vw,72px);line-height:1.4;margin:14px 0}
+.series-note p {font-size:clamp(16px,1.18vw,21px);line-height:2;opacity:.78}
+.series-room .artwork-grid {display:contents}
+.series-room figure:first-child {grid-column:3;grid-row:1/3;align-self:center}
+.series-room:nth-child(even) figure:first-child {grid-column:1}
+.series-room figure:not(:first-child) {align-self:end}
+.series-room .artwork-thumbnail,.series-room figcaption {max-width:none}
+.series-room figcaption bdi {font:italic clamp(21px,1.85vw,32px) Georgia,serif}
+.series-room figcaption p {font-size:13px;line-height:1.8}
+.sculpture-room .artwork-thumbnail img {transition:transform .9s cubic-bezier(.2,.65,.2,1)}
+.sculpture-room .artwork-thumbnail:hover img {transform:scale(1.045)}
+.sculpture-room .artwork-enlarge {transition:.35s;background:#100f0e99;color:white}
+.sculpture-room .artwork-thumbnail:hover .artwork-enlarge {background:#dfbd82;color:#171512}
+@keyframes show-rise {from {opacity:0;transform:translateY(30px)} to {opacity:1;transform:none}}
+@supports (animation-timeline:view()) {
+  .series-room figure,.series-note {animation:show-rise both;animation-timeline:view();animation-range:entry 0% entry 35%}
+}
+@media(max-width:900px) {
+  .showcase {padding-inline:6vw}
+  .show-copy {width:50%}
+  .series-room,.series-room:nth-child(even) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .series-room figure:first-child,.series-room:nth-child(even) figure:first-child {grid-column:1/-1;grid-row:auto}
+  .series-room figure:not(:first-child) {align-self:start}
+  .series-room figure:first-child {width:min(100%,520px);margin:auto}
+}
+@media(max-width:700px) {
+  .showcase {height:clamp(690px,96svh,920px);padding:0 7vw 114px;align-items:end}
+  .show-photo {width:100%;height:69%;object-position:center 42%}
+  .show-majesty {object-position:center 10%}
+  .showcase::before {background:linear-gradient(#0c0a09c9,transparent 29%,#15141222 39%,#151412 68%)}
+  .show-copy {width:100%}
+  .show-kicker {font-size:10px}
+  .showcase .show-copy h1,html[lang=fa] .showcase .show-copy h1 {font-size:clamp(48px,14vw,76px);margin:6px 0}
+  .show-actions {gap:24px;margin-top:20px;font-size:14px}
+  .show-credit,.show-controls {bottom:4%;font-size:14px;gap:7px}
+  .show-credit small,.show-track,.show-controls span {display:none}
+  .show-controls button,.show-actions span {width:44px;height:44px}
+  .grain-lines {right:-34%;height:65%;opacity:.13}
+  .sculpture-room {width:90%}
+  .series-room {gap:28px 14px}
+  .series-room figcaption bdi {font-size:19px}
+  .series-room figcaption p {font-size:12px}
+  .series-note span {font-size:17px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .show-copy,.series-room figure,.series-note {animation:none}
+  .show-photo,.show-track i,.sculpture-room .artwork-thumbnail img {transition:none}
+}

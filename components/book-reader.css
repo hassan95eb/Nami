@@ -1,0 +1,83 @@
+.reader {
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 44%,#49443c,#1c1b18 72%,#121210);color:#faf5ec;
+}
+.reader header,.reader footer {display:flex;align-items:center;gap:18px;padding:16px 4vw}
+.reader header {justify-content:space-between;border-bottom:1px solid #fff2}
+.reader header h1 {font-size:clamp(15px,2vw,23px);text-align:center}
+.reader a,.reader footer button {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+  border-radius:30px;transition:background .2s,color .2s,border-color .2s;
+}
+.reader a {color:#ead1a6;font-size:14px;white-space:nowrap}
+.reader header a:hover {color:#fff}
+.reader .reader-pdf {
+  background:#ead1a6;color:#251e15;padding:0 17px;
+  font:600 13px Arial;letter-spacing:.06em;
+}
+.reader .reader-pdf:hover {background:#fff2dc}
+.reader :is(a,button,input):focus-visible {outline:2px solid #f5ce8e;outline-offset:3px}
+.reader-window {container-type:size;display:grid;place-items:center;overflow:hidden;direction:ltr;touch-action:pan-y pinch-zoom}
+.reader-book {
+  --ratio:calc(612 / 792);position:relative;aspect-ratio:var(--ratio);
+  width:min(92cqw,90cqh * var(--ratio));perspective:2200px;transition:transform .56s ease;
+}
+.reader-book.portfolio {--ratio:calc(16 / 9)}
+.reader-book.spread {--ratio:calc(1224 / 792)}
+.reader-book[data-cover=front] {transform:translateX(-25%)}
+.reader-book[data-cover=back] {transform:translateX(25%)}
+.reader-window.enlarged {display:block;overflow:auto;touch-action:auto}
+.enlarged .reader-book {width:max(150cqw,150cqh * var(--ratio));margin:20px}
+.reader-sheet,.turn,.page-edge,.moving-leaf {position:absolute;inset:0}
+.reader-sheet {background:#f1eee9;box-shadow:0 3px 0 #c4beb2,0 5px 0 #716b63,0 14px 34px #0006}
+.reader-sheet img {width:100%;height:100%;user-select:none}
+.reader-book.spread .left,.spread .forward .moving-leaf {right:50%}
+.reader-book.spread .right,.spread .backward .moving-leaf {left:50%}
+.spread .reader-sheet::after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to right,#15100838,transparent 8%,transparent 98%,#0001)
+}
+.spread .left::after,.forward .back-face::after,.backward .front-face::after {transform:scaleX(-1)}
+.turn {transform-style:preserve-3d;animation:leaf-life .66s both;pointer-events:none}
+.turn .reader-sheet {box-shadow:none}
+.fixed-leaf {animation:leaf-hide .66s step-end both}
+.moving-leaf {transform-style:preserve-3d;transform-origin:left;animation:leaf-turn .66s ease-in-out both;--angle:-180deg}
+.backward .moving-leaf {transform-origin:right;--angle:180deg}
+.moving-leaf .reader-sheet {backface-visibility:hidden}
+.back-face {transform:rotateY(180deg)}
+@keyframes leaf-turn {to{transform:rotateY(var(--angle))}}
+@keyframes leaf-life {from{visibility:visible}to{visibility:visible}}
+@keyframes leaf-hide {50%,100%{visibility:hidden}}
+.reader .page-edge {width:32%;cursor:pointer;background:transparent;z-index:2}
+.reader .next {left:auto}
+.reader .prev {right:auto}
+.reader footer {justify-content:center;direction:ltr;border-top:1px solid #fff2;background:#14141199;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.reader footer button {width:44px;height:44px;border:1px solid #fff4;background:#ffffff08;cursor:pointer}
+.reader footer button:disabled {opacity:.28;cursor:default}
+.reader footer button:enabled:hover {background:#e9cea0;color:#201c16}
+.reader output {min-width:96px;text-align:center;font:16px Georgia}
+.reader input {width:min(33vw,460px);accent-color:#e1be85;cursor:pointer;height:30px;min-width:0}
+@media(max-width:650px){
+  .reader header {gap:8px;padding:7px 4vw}
+  .reader a {font-size:12px;gap:5px}
+  .reader .reader-pdf {font-size:12px;padding:0 11px}
+  .reader header svg {width:16px}
+  .reader footer {display:grid;grid-template-columns:44px auto 44px 44px auto;gap:6px clamp(4px,2vw,10px);padding:3px 2vw max(14px,env(safe-area-inset-bottom))}
+  .reader input {grid-row:1;grid-column:1/-1;width:100%}
+  .reader output {min-width:65px;font-size:14px}
+  .reader-book {width:min(96cqw,95cqh * var(--ratio))}
+}
+@media(max-width:365px) {
+  .reader header svg {display:none}
+  .reader .reader-pdf {padding:0 8px}
+  .reader output {font-size:12px}
+}
+@media(max-height:520px){
+  .reader header,.reader footer {padding-block:3px}
+  .reader header h1 {font-size:15px}
+}
+/* Keep the local Next.js indicator clear of the previous-page control. */
+@media(max-width:430px) {
+  .reader footer[data-dev] {padding-bottom:max(62px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){.reader-book {transition:none}}

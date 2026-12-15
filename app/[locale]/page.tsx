@@ -1,3 +1,5 @@
+import "@/components/home.css";
+import { LatestStories } from "@/components/latest-stories";
 import { HomeIntro } from "@/components/home-intro";
 import { ScrollGallery } from "@/components/scroll-gallery";
 import { HomeIntroduction, HomeExhibitions, HomeContact, HomeFooter } from "@/components/home-sections";
@@ -12,12 +14,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale: value } = await params;
   const locale: Locale = isLocale(value) ? value : "fa";
   const t = content[locale];
-  const jsonLd = { "@context": "https://schema.org", "@type": "Person", name: t.artist,
+  const artist = { "@type": "Person", name: t.artist,
     "@id": siteUrl + "/#artist",
     image: siteUrl + "/images/about/portrait.jpg",
+    sameAs: ["https://www.instagram.com/parisa.nami/", "https://www.imdb.com/name/nm15667049/"],
+    alternateName: locale === "fa" ? "Parisa Nami" : "پریسا نامی",
     description: t.description,
     jobTitle: { fa: "مجسمه‌ساز و نقاش", en: "Sculptor and painter", tr: "Heykeltıraş ve ressam" }[locale],
     url: localeUrl(locale, "/"), mainEntityOfPage: localeUrl(locale, "/") };
+  const jsonLd = { "@context": "https://schema.org", "@graph": [
+    { "@type": "WebSite", "@id": siteUrl + "/#website", name: "Parisa Nami", alternateName: "پریسا نامی",
+      url: localeUrl("en", "/"), inLanguage: locales, about: { "@id": artist["@id"] } },
+    artist,
+  ] };
 
   return (
     <main className="min-h-screen bg-paper text-ink dark:bg-night dark:text-white">
@@ -31,6 +40,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <HomeIntroduction locale={locale} />
       <ScrollGallery locale={locale} />
       <HomeExhibitions locale={locale} />
+      <LatestStories locale={locale} />
       <HomeContact locale={locale} />
       <HomeFooter locale={locale} />
     </main>

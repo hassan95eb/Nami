@@ -3,12 +3,17 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { PageSection } from "@/lib/pages";
+import { filmPaths } from "@/lib/film";
 import type { Locale } from "@/lib/site";
 
 export function CvRoadmap({ sections, locale }: { sections: PageSection[]; locale: Locale }) {
   const ref = useRef<HTMLOListElement>(null);
   const sourceLabel = { fa: "منبع", en: "Source", tr: "Kaynak" }[locale];
-  const moreLabel = { fa: "مشاهدهٔ نمایشگاه‌ها", en: "Explore exhibitions", tr: "Sergileri keşfedin" }[locale];
+  const links = {
+    "exhibitions-recognition": [`/${locale}/exhibitions-recognition/`, { fa: "مشاهدهٔ نمایشگاه‌ها", en: "Explore exhibitions", tr: "Sergileri keşfedin" }[locale]],
+    "latent-film": [filmPaths[locale], { fa: "معرفی فیلم مکنون", en: "About Latent (for her)", tr: "Latent (for her) hakkında" }[locale]],
+    about: [`/${locale}/about/`, { fa: "زندگی‌نامهٔ پریسا نامی", en: "Parisa Nami’s biography", tr: "Parisa Nami’nin biyografisi" }[locale]],
+  };
 
   useEffect(() => {
     const root = ref.current;
@@ -54,7 +59,7 @@ export function CvRoadmap({ sections, locale }: { sections: PageSection[]; local
           <h2>{section.title[locale]}</h2>
           <p>{section.body[locale]}</p>
           {section.source && <a className="cv-source" href={section.source.url}><span>{sourceLabel}</span><span dir="ltr">{section.source.label}</span></a>}
-          {section.href && <Link className="cv-source" href={`/${locale}/${section.href}/`}>{moreLabel}</Link>}
+          {section.href && <Link className="cv-source" href={links[section.href][0]}>{links[section.href][1]}</Link>}
         </article>
       </li>)}
     </ol>

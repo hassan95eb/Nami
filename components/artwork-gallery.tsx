@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { content, type Artwork } from "@/lib/content";
 import type { Locale } from "@/lib/site";
 
+
 export function ArtworkGallery({ locale, artworks }: { locale: Locale; artworks: Artwork[] }) {
   const t = content[locale].gallery;
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -32,12 +33,18 @@ export function ArtworkGallery({ locale, artworks }: { locale: Locale; artworks:
     <>
       <div className="artwork-grid">
         {artworks.map((art, index) => (
-          <button key={art.id} type="button" className="artwork-thumbnail group" onClick={() => setSelectedIndex(index)} aria-label={`${t.open} ${index + 1}`} aria-haspopup="dialog">
-            <Image src={art.image} alt={`${t.image} ${index + 1}`} width={400} height={600} sizes="(max-width: 559px) 92vw, (max-width: 1023px) 44vw, 350px" className="h-auto w-full" />
+          <figure key={art.id}>
+          <button type="button" className={art.title ? "artwork-thumbnail catalogue-photo group" : "artwork-thumbnail group"} onClick={() => setSelectedIndex(index)} aria-label={`${t.open} ${art.alt?.[locale] ?? art.title ?? index + 1}`} aria-haspopup="dialog">
+            <Image src={art.image} alt={art.alt?.[locale] ?? art.title ?? `${t.image} ${index + 1}`} width={400} height={600} sizes="(max-width: 559px) 92vw, (max-width: 1023px) 44vw, 350px" className="h-auto w-full" />
             <span className="artwork-enlarge" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5" /></svg>
             </span>
           </button>
+          {art.title && <figcaption className="mx-auto mt-4 max-w-[400px]">
+            <bdi className="text-xl">{art.title}</bdi>
+            <p className="mt-1 text-sm leading-7 opacity-75">{art.details}</p>
+          </figcaption>}
+          </figure>
         ))}
       </div>
 
@@ -53,11 +60,14 @@ export function ArtworkGallery({ locale, artworks }: { locale: Locale; artworks:
             <button type="button" autoFocus className="artwork-viewer-button" onClick={() => setSelectedIndex(null)}>{t.close}<span aria-hidden="true">×</span></button>
           </div>
           <div className="artwork-viewer-stage" onClick={(event) => { if (event.target === event.currentTarget) setSelectedIndex(null); }}>
-            {selected && <Image src={selected.image} alt={`${t.image} ${selectedIndex! + 1}`} width={400} height={600} sizes="100vw" className="artwork-viewer-image" preload />}
+            {selected && <Image src={selected.image} alt={selected.alt?.[locale] ?? selected.title ?? `${t.image} ${selectedIndex! + 1}`} width={400} height={600} sizes="100vw" className="artwork-viewer-image" preload />}
           </div>
+          <div>
+          {selected?.title && <p aria-live="polite" className="mb-3 text-center text-sm text-white"><bdi>{selected.title}</bdi> · {selected.details}</p>}
           <div className="artwork-viewer-navigation">
             <button type="button" className="artwork-viewer-button" disabled={selectedIndex === 0} onClick={() => move(-1)}>{t.previous}</button>
             <button type="button" className="artwork-viewer-button" disabled={selectedIndex === artworks.length - 1} onClick={() => move(1)}>{t.next}</button>
+          </div>
           </div>
         </div>
       </dialog>

@@ -5,7 +5,7 @@ import { FullScreenMenu } from "./full-screen-menu";
 import { content } from "@/lib/content";
 import { languageNames, locales, type Locale } from "@/lib/site";
 
-export function SiteHeader({ locale, overlay = false, path = "/" }: { locale: Locale; overlay?: boolean; path?: string }) {
+export function SiteHeader({ locale, overlay = false, path = "/" }: { locale: Locale; overlay?: boolean; path?: string | Record<Locale, string> }) {
   const t = content[locale];
   return (
     <header className={`${overlay ? "absolute text-white" : "relative border-b border-black/10 bg-paper text-ink dark:border-white/10 dark:bg-night dark:text-white"} inset-x-0 top-0 z-40`}>
@@ -29,7 +29,7 @@ export function SiteHeader({ locale, overlay = false, path = "/" }: { locale: Lo
               return language === locale ? (
                 <span key={language} lang={language} aria-current="true" aria-label={languageNames[language]} className={className}>{label}</span>
               ) : (
-                <Link key={language} href={`/${language}${path}`} hrefLang={language} lang={language} aria-label={languageNames[language]} title={languageNames[language]} className={className}>{label}</Link>
+                <Link key={language} href={typeof path === "string" ? `/${language}${path}` : path[language]} hrefLang={language} lang={language} aria-label={languageNames[language]} title={languageNames[language]} className={className}>{label}</Link>
               );
             })}
           </nav>

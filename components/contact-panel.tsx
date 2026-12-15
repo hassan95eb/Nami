@@ -36,10 +36,17 @@ export function ContactPanel({ locale, title, intro }: { locale: Locale; title: 
   return (
     <section className="mx-auto grid w-[min(92%,1300px)] overflow-hidden rounded-sm my-8 lg:my-14 lg:grid-cols-[.9fr_1.1fr]">
       <div className="relative isolate flex min-h-[440px] flex-col justify-end overflow-hidden bg-[#101721] p-6 text-white sm:p-10 lg:min-h-[680px]">
-        <Image src="/images/selected-works/sculpture-06.jpg" alt="" fill sizes="(max-width: 1023px) 92vw, 45vw" className="-z-20 object-cover object-[center_30%]" />
+        <Image src="/images/selected-works/sculpture-06.jpg" alt="" aria-hidden="true" fill sizes="(max-width: 1023px) 92vw, 45vw" className="-z-20 object-cover object-[center_30%]" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#090f19] via-[#090f19]/85 to-transparent" aria-hidden="true" />
         <h1 className="max-w-xl text-[clamp(2rem,4.5vw,4.5rem)] font-light leading-tight">{title}</h1>
         <p className="mt-4 max-w-md text-sm leading-7 text-white/85">{intro}</p>
+        <p className="mt-3 max-w-md text-sm leading-7 text-white/85">
+          {{
+            fa: "برای هماهنگی نمایشگاه، نام گالری، شهر و تاریخ پیشنهادی را بنویسید. اگر دربارهٔ اثر مشخصی پرسش دارید، نام اثر یا لینک آن را بفرستید.",
+            en: "For exhibitions, please include the venue, city and proposed dates. For questions about a particular work, send its title or a link to the piece.",
+            tr: "Sergi taleplerinizde mekânı, şehri ve önerdiğiniz tarihleri belirtin. Belirli bir eser hakkında bilgi almak için eserin adını veya bağlantısını paylaşın.",
+          }[locale]}
+        </p>
         <ul aria-label={t.channels} className="mt-7 flex flex-wrap gap-3">
           {[[ "Instagram", instagram ], [ "WhatsApp", whatsapp ]].map(([label, href]) => (
             <li key={label}>
@@ -52,6 +59,7 @@ export function ContactPanel({ locale, title, intro }: { locale: Locale; title: 
             </li>
           ))}
         </ul>
+        <a dir="ltr" className="mt-5 w-fit underline underline-offset-4" href="mailto:Nami.parisa@gmail.com">Nami.parisa@gmail.com</a>
       </div>
       <form method="post" onSubmit={prepareMessage} aria-describedby="contact-delivery" className="flex flex-col justify-center border border-current/10 bg-[#f0ede7] p-6 dark:bg-[#181d25] sm:p-10 lg:p-14">
         <h2 className="mb-8 text-3xl font-light sm:text-4xl">{t.title}</h2>

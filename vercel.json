@@ -13,6 +13,37 @@
       "destination": "https://www.parisanami.com/:path*",
       "permanent": true
     },
+    { "source": "/:legacy(biography|about-me){/}?", "destination": "/fa/about/", "permanent": true },
+    { "source": "/parisa-nami-biography{/}?", "destination": "/en/about/", "permanent": true },
+    { "source": "/artist-s-works{/}?", "destination": "/fa/portfolio/", "permanent": true },
+    { "source": "/contact-me{/}?", "destination": "/fa/contact/", "permanent": true },
+    { "source": "/latest-news{/}?", "destination": "/fa/press/", "permanent": true },
+    { "source": "/post-5{/}?", "destination": "/fa/exhibitions-recognition/#ziba-2023", "permanent": true },
+    { "source": "/paint{/}?", "destination": "/fa/about/#painting", "permanent": true },
+    {
+      "source": "/site/search{/}?",
+      "has": [{ "type": "query", "key": "q", "value": "برچسب:(?:بیوگرافی پریسا نامی|پریسا نامی(?: مجسمه ساز)?)" }],
+      "destination": "/fa/about/",
+      "permanent": true
+    },
+    {
+      "source": "/site/search{/}?",
+      "has": [{ "type": "query", "key": "q", "value": "برچسب:parisa ?nami" }],
+      "destination": "/en/about/",
+      "permanent": true
+    },
+    {
+      "source": "/site/search{/}?",
+      "has": [{ "type": "query", "key": "q", "value": "برچسب:کامران حسین زاده" }],
+      "destination": "/fa/latent-film/",
+      "permanent": true
+    },
+    {
+      "source": "/site/search{/}?",
+      "has": [{ "type": "query", "key": "q", "value": "برچسب:Kamran Hosseinzadeh" }],
+      "destination": "/latent-film/",
+      "permanent": true
+    },
     { "source": "/", "destination": "/en/", "permanent": true }
   ]
 }

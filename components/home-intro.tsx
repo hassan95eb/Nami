@@ -3,7 +3,7 @@ import Image from "next/image";
 // Run before first paint. Even if hydration fails, the dialog releases the page.
 const openIntro = `(() => {
   const dialog = document.getElementById("home-intro");
-  if (!dialog?.showModal) return;
+  if (!dialog?.showModal || location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   try {
     if (localStorage.getItem("parisa-nami:intro")) return;
     localStorage.setItem("parisa-nami:intro", "seen");
@@ -18,7 +18,7 @@ const openIntro = `(() => {
     dialog.classList.add("leaving");
     setTimeout(() => dialog.close(), 350);
   }
-  const deadline = setTimeout(close, 9650);
+  const deadline = setTimeout(close, 5000);
   dialog.addEventListener("close", () => clearTimeout(deadline), {once:true});
   function ready() {
     dialog.style.setProperty("--progress", ++finished / 4);

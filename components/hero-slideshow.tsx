@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "@/components/photo";
-import { DepthSection } from "@/components/depth-section";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Swiper as SwiperInstance } from "swiper";
@@ -46,11 +45,13 @@ const slides = [
 ];
 
 export function HeroSlideshow({ locale }: { locale: Locale }) {
+  const stage = useRef<HTMLElement>(null);
   const swiperRef = useRef<SwiperInstance | null>(null);
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
   const [active, setActive] = useState(0);
   const [visible, setVisible] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [inView, setInView] = useState(false);
   const isPersian = locale === "fa";
   const current = slides[active];
   const nextLabel = { fa: "اسلاید بعدی", en: "Next slide", tr: "Sonraki slayt" }[locale];
@@ -77,7 +78,31 @@ export function HeroSlideshow({ locale }: { locale: Locale }) {
   }
 
   useEffect(() => {
-    if (!playing) return;
+    const root = stage.current;
+    if (!root) return;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let onScreen = false;
+    const sync = () => setInView(onScreen && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.intersectionRatio >= .15;
+      sync();
+    }, { threshold: [0, .15] });
+    const updateMotion = () => {
+      if (motion.matches) setPlaying(false);
+      if (swiperRef.current) swiperRef.current.params.speed = motion.matches ? 0 : 1000;
+    };
+    observer.observe(root);
+    document.addEventListener("visibilitychange", sync);
+    motion.addEventListener("change", updateMotion);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      motion.removeEventListener("change", updateMotion);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!playing || (visible && !inView)) return;
     const video = videos.current[active];
     const next = videos.current[(active + 1) % slides.length];
     if (!video || !next) return;
@@ -105,7 +130,8 @@ export function HeroSlideshow({ locale }: { locale: Locale }) {
       }
       if (clip.ended) clip.currentTime = 0;
       void clip.play().catch(() => { /* Keep the poster if autoplay is blocked. */ });
-      const dwell = new Promise<void>(resolve => { timer = window.setTimeout(resolve, 3200); });
+      // Leave the last frame in place briefly so the caption can be read.
+      const dwell = new Promise<void>(resolve => { timer = window.setTimeout(resolve, 4500); });
       await Promise.all([dwell, prepare(upcoming)]);
       if (!signal.aborted) swiperRef.current?.slideNext();
     }
@@ -115,20 +141,18 @@ export function HeroSlideshow({ locale }: { locale: Locale }) {
       clearTimeout(timer);
       video.pause();
     };
-  }, [active, playing, visible]);
+  }, [active, playing, visible, inView]);
 
   return (
-    <DepthSection id="hero" className="hero-stage relative isolate overflow-hidden text-white" label={content[locale].home.heroTitle} roleDescription="carousel">
-
+    <section ref={stage} id="hero" className="hero-stage relative isolate overflow-hidden text-white" aria-label={content[locale].home.heroTitle} aria-roledescription="carousel">
       <div className="hero-layout mx-auto w-[min(88%,1600px)]" dir="ltr">
         <div key={active} className="hero-copy hero-copy-enter relative z-10" dir={isPersian ? "rtl" : "ltr"}>
           <p className="text-xs font-medium uppercase tracking-[.2em] text-white/65">{current.eyebrow[locale]}</p>
           <h1 className={`mt-7 font-light ${isPersian ? "text-[clamp(2.8rem,5.6vw,5.5rem)] leading-[1.4]" : "text-[clamp(3rem,6.2vw,6.3rem)] leading-[1.05] tracking-[-.05em]"}`}>{current.title[locale]}</h1>
           <p className="mt-7 max-w-[25rem] text-sm leading-8 text-white/70 sm:text-base">{current.body[locale]}</p>
           <div className="mt-8 sm:mt-10">
-            <Link href={`/${locale}/${current.href}`} className="hero-cta">
+            <Link href={`/${locale}/${current.href}`} className="hero-cta" onFocus={() => setPlaying(false)}>
               <span className="hero-cta-label">{current.cta[locale]}</span>
-
             </Link>
           </div>
         </div>
@@ -139,7 +163,7 @@ export function HeroSlideshow({ locale }: { locale: Locale }) {
             dir="ltr"
             className="hero-swiper h-full w-full"
             modules={[EffectFade, A11y, Keyboard]}
-            keyboard={{ enabled: true, onlyInViewport: true }}
+            keyboard={{ enabled: true, onlyInViewport: true, pageUpDown: false }}
             effect="fade"
             fadeEffect={{ crossFade: true }}
             speed={1000}
@@ -183,6 +207,6 @@ export function HeroSlideshow({ locale }: { locale: Locale }) {
           </button>
         </div>
       </div>
-    </DepthSection>
+    </section>
   );
 }

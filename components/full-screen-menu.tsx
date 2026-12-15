@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { content, navItems } from "@/lib/content";
+import { AnalyticsChoice } from "./analytics";
+import { content, navHref, navItems } from "@/lib/content";
 import type { Locale } from "@/lib/site";
 
 export function FullScreenMenu({ locale }: { locale: Locale }) {
@@ -20,7 +21,7 @@ export function FullScreenMenu({ locale }: { locale: Locale }) {
   }, [open]);
 
   const links = navItems.map((item) => ({
-    href: `/${locale}/${item.slug ? `${item.slug}/` : ""}`,
+    href: navHref(locale, item.slug),
     label: item.label[locale],
   }));
 
@@ -32,6 +33,7 @@ export function FullScreenMenu({ locale }: { locale: Locale }) {
         <nav className="flex flex-col items-center gap-3 md:gap-4" aria-label={t.menu.open}>
           {links.map((link) => <Link key={link.href} onClick={() => setOpen(false)} className="text-lg font-light uppercase tracking-[.14em] transition hover:text-white/45 md:text-2xl" href={link.href}>{link.label}</Link>)}
         </nav>
+        {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && <AnalyticsChoice locale={locale} />}
 
         <div className="mt-9 h-px w-20 bg-white/15" />
         <p className="mt-6 text-xs uppercase tracking-[.16em] text-white/50">{t.menu.instagram}</p>

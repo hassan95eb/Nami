@@ -3,24 +3,68 @@ import type { Locale } from "./site";
 export type Artwork = {
   id: string;
   image: string;
+  alt?: Record<Locale, string>;
+  title?: string;
+  details?: string;
 };
 
 export const navItems = [
   { slug: "", label: { fa: "خانه", en: "Home", tr: "Ana Sayfa" } },
   { slug: "portfolio", label: { fa: "آثار", en: "Portfolio", tr: "Portfolyo" } },
+  { slug: "catalogues", label: { fa: "کاتالوگ‌ها", en: "Catalogues", tr: "Kataloglar" } },
   { slug: "exhibitions-recognition", label: { fa: "نمایشگاه‌ها و دستاوردها", en: "Exhibitions & Recognition", tr: "Sergiler ve Başarılar" } },
   { slug: "cv", label: { fa: "رزومه", en: "CV", tr: "Özgeçmiş" } },
+  { slug: "blog", label: { fa: "وبلاگ", en: "Blog", tr: "Blog" } },
   { slug: "press", label: { fa: "مطبوعات", en: "Press", tr: "Basın" } },
   { slug: "about", label: { fa: "درباره", en: "About", tr: "Hakkında" } },
   { slug: "contact", label: { fa: "ارتباط", en: "Contact", tr: "İletişim" } },
 ] as const;
 
+export function navHref(locale: Locale, slug: typeof navItems[number]["slug"]) {
+  if (slug === "catalogues") return `/${locale}/portfolio/#catalogues`;
+  return slug ? `/${locale}/${slug}/` : `/${locale}/`;
+}
+
 export const sitePaths = [
   "", "portfolio", "exhibitions-recognition", "cv", "press", "about", "contact",
 ] as const;
 
-// Keep only the supplied photographs. Artwork names require artist approval.
-export const artworks: Artwork[] = Array.from({ length: 6 }, (_, index) => ({
+// Describe what is visible in each photograph without inventing artwork titles.
+const photoDescriptions = [
+  {
+    fa: "فرم چوبی شبیه سر جانور با چشمی طلایی روی پایهٔ سفید",
+    en: "An animal-like head in weathered wood with a golden eye on a white plinth",
+    tr: "Beyaz kaide üzerinde altın renkli gözlü, hayvan başını andıran ahşap form",
+  },
+  {
+    fa: "مجسمهٔ چوبی باریک و خمیده با نوکی طلایی روی پایهٔ کرم‌رنگ",
+    en: "Slender curved wooden sculpture with a gold-coloured tip on a cream plinth",
+    tr: "Krem rengi kaide üzerinde altın renkli uçlu, ince ve kıvrımlı ahşap heykel",
+  },
+  {
+    fa: "پرنده‌ای با تنهٔ چوبی کشیده و منقار برنزی روی پایهٔ مشکی",
+    en: "Bird with an elongated wooden body and bronze beak on a black plinth",
+    tr: "Siyah kaide üzerinde uzun ahşap gövdeli, bronz gagalı kuş",
+  },
+  {
+    fa: "مجسمهٔ پرنده با سری براق و برنزی و بدنه‌ای از چوب رگه‌دار در نور گالری",
+    en: "Gallery light reflected in the bronze head of a bird with a grained wooden body",
+    tr: "Galeride, damarlı ahşap gövdeli kuşun bronz başından yansıyan ışık",
+  },
+  {
+    fa: "نمای نزدیک چشم طلایی میان ترک‌های عمیق چوب در مجسمهٔ سر جانور",
+    en: "Close-up of a golden eye set among deep cracks in a carved animal head",
+    tr: "Hayvan başını andıran ahşaptaki derin çatlaklar arasında altın renkli göz detayı",
+  },
+  {
+    fa: "جزئیات اتصال برنز شیاردار به بافت تیرهٔ چوب در سر پرنده",
+    en: "Detail of ridged bronze meeting dark wood on the head of a bird",
+    tr: "Kuşun başında oluklu bronz ile koyu ahşabın birleştiği noktanın detayı",
+  },
+];
+
+export const artworks: Artwork[] = photoDescriptions.map((alt, index) => ({
+  alt,
   id: String(index + 1).padStart(2, "0"),
   image: `/images/selected-works/sculpture-${String(index + 1).padStart(2, "0")}.jpg`,
 }));

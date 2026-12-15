@@ -8,7 +8,10 @@ export function isLocale(value: string): value is Locale {
 }
 
 export const siteUrl = "https://www.parisanami.com";
-export const shareImage = siteUrl + "/images/hero/parisa-nami-sculptures.jpg";
+export const verification = { google: "oIVbrs8iIdIdaIy2ju7Uqa12xYwk2nfo82sD1yGNa6s" };
+export function socialImage(key: string, alt: string) {
+  return { url: `${siteUrl}/images/share/${key}.jpg`, width: 1200, height: 630, alt };
+}
 
 export function localeUrl(locale: Locale, path = "") {
   return `${siteUrl}/${locale}${path}`;
