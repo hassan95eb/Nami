@@ -11,6 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const locale: Locale = isLocale(value) ? value : "fa";
   const t = content[locale];
   return {
+    verification: { google: "oIVbrs8iIdIdaIy2ju7Uqa12xYwk2nfo82sD1yGNa6s" },
     metadataBase: new URL(siteUrl), title: t.siteTitle, description: t.description,
     alternates: { canonical: localeUrl(locale, "/"), languages: languageAlternates("/") },
     openGraph: { images: [shareImage], type: "website", locale: openGraphLocales[locale], url: localeUrl(locale, "/"), title: t.siteTitle, description: t.description, siteName: t.artist },
