@@ -8,7 +8,7 @@ export type PageContent = { eyebrow: string; turkishEyebrow: string; title: Loca
 export const pages: Record<string, PageContent> = {
   portfolio: {
     eyebrow: "Sculptures", turkishEyebrow: "Heykeller", title: { fa: "مجسمه‌ها", en: "Sculptures", tr: "Heykeller" },
-    intro: { fa: "تصاویری از مجسمه‌های پریسا نامی و جزئیات فرم و بافت آن‌ها.", en: "Photographs of Parisa Nami’s sculptures, their forms and textures.", tr: "Parisa Nami’nin heykellerinin, biçimlerinin ve dokularının fotoğrafları." },
+    intro: { fa: "مجسمه‌های پریسا نامی و نماهای نزدیک از فرم و بافت آن‌ها.", en: "Photographs of Parisa Nami’s sculptures, their forms and textures.", tr: "Parisa Nami’nin heykellerinin, biçimlerinin ve dokularının fotoğrafları." },
     sections: [],
   },
   "exhibitions-recognition": {
@@ -27,7 +27,7 @@ export const pages: Record<string, PageContent> = {
       {
         title: { fa: "تحصیلات", en: "Education", tr: "Eğitim" },
         body: {
-          fa: "نامی در سال ۱۳۹۰ کارشناسی صنایع دستی را از دانشگاه مازندران گرفت و در رشتهٔ پژوهش هنر در دانشگاه هنر اسلامی تبریز به تحصیل ادامه داد. پس از دریافت کارشناسی ارشد، در سال ۲۰۲۲ دورهٔ دکتری را در دانشگاه آنادولو در ترکیه آغاز کرد.",
+          fa: "نامی در سال ۱۳۹۰ کارشناسی صنایع دستی را از دانشگاه مازندران گرفت و در رشته پژوهش هنر در دانشگاه هنر اسلامی تبریز به تحصیل ادامه داد. پس از دریافت کارشناسی ارشد، در سال ۲۰۲۲ دوره دکتری را در دانشگاه آنادولو در ترکیه آغاز کرد.",
           en: "Nami earned a BA in Handicrafts at the University of Mazandaran in 2011–12 and an MA in Art Research at Tabriz Islamic Art University. In 2022 she began her doctoral studies at Anadolu University in Türkiye.",
           tr: "Nami, 2011–12’de Mazenderan Üniversitesi El Sanatları Bölümünden mezun oldu. Tebriz İslam Sanat Üniversitesi’nde Sanat Araştırmaları alanında yüksek lisansını tamamladı. 2022’de Anadolu Üniversitesi’nde doktora eğitimine başladı.",
         },
@@ -35,18 +35,18 @@ export const pages: Record<string, PageContent> = {
       },
       {
         title: { fa: "فعالیت حرفه‌ای", en: "Professional Practice", tr: "Mesleki Deneyim" },
-        body: { fa: "نامی مجسمه‌سازی را در ۱۳۸۴ آغاز کرد. پس از تحصیلات ارشد به اردبیل بازگشت و مؤسسهٔ آموزش هنر فنی‌وحرفه‌ای تأسیس کرد. تدریس دانشگاهی، آموزش در آتلیه و مشاورهٔ هنری برای پروژه‌های زیباسازی شهری بخشی از سابقهٔ اوست.", en: "Nami began sculpting in 2005–06. After her graduate studies, she returned to Ardabil and founded a vocational art institute. Her practice includes university teaching, studio instruction and arts consultancy for urban beautification projects.", tr: "Nami 2005–06’da heykel yapmaya başladı. Yüksek lisans öğreniminin ardından Erdebil’e dönerek bir mesleki sanat eğitimi kurumu kurdu. Üniversite ve atölye eğitimi verdi, kentsel güzelleştirme projelerinde sanat danışmanlığı yaptı." },
+        body: { fa: "نامی مجسمه‌سازی را در ۱۳۸۴ آغاز کرد. پس از تحصیلات ارشد به اردبیل بازگشت و آموزشگاه هنر فنی‌وحرفه‌ای راه‌اندازی کرد. تدریس دانشگاهی، آموزش در آتلیه و مشاوره هنری برای پروژه‌های زیباسازی شهری بخشی از سابقه اوست.", en: "Nami began sculpting in 2005–06. After her graduate studies, she returned to Ardabil and founded a vocational art institute. Her practice includes university teaching, studio instruction and arts consultancy for urban beautification projects.", tr: "Nami 2005–06’da heykel yapmaya başladı. Yüksek lisans öğreniminin ardından Erdebil’e dönerek bir mesleki sanat eğitimi kurumu kurdu. Üniversite ve atölye eğitimi verdi, kentsel güzelleştirme projelerinde sanat danışmanlığı yaptı." },
         href: "about",
       },
       {
         title: { fa: "نمایشگاه‌های منتخب", en: "Selected Exhibitions", tr: "Seçili Sergiler" },
-        body: { fa: "۲۰۲۲: آرت‌کانتکت استانبول، پارس آرت. ۲۰۲۴: نمایشگاه گروهی «سلام»، موزهٔ وان. ۲۰۲۵: آرت‌کانتکت استانبول، گالری زیبا. ۲۰۲۶: نمایشگاه گروهی «Şahmaranla Kesişen Yollar»، موزهٔ سرامیک چاناک‌قلعه.", en: "2022: ArtContact Istanbul, Pars Arte. 2024: Selam, Van Museum. 2025: ArtContact Istanbul, Ziba Art Gallery. 2026: Şahmaranla Kesişen Yollar, Çanakkale Ceramic Museum.", tr: "2022: ArtContact İstanbul, Pars Arte. 2024: Selam, Van Müzesi. 2025: ArtContact İstanbul, Ziba Art Gallery. 2026: Şahmaranla Kesişen Yollar, Çanakkale Seramik Müzesi." },
+        body: { fa: "۲۰۲۲: آرت‌کانتکت استانبول، پارس آرت. ۲۰۲۴: نمایشگاه گروهی «سلام»، موزه وان. ۲۰۲۵: آرت‌کانتکت استانبول، گالری زیبا. ۲۰۲۶: نمایشگاه گروهی «Şahmaranla Kesişen Yollar»، موزه سرامیک چاناک‌قلعه.", en: "2022: ArtContact Istanbul, Pars Arte. 2024: Selam, Van Museum. 2025: ArtContact Istanbul, Ziba Art Gallery. 2026: Şahmaranla Kesişen Yollar, Çanakkale Ceramic Museum.", tr: "2022: ArtContact İstanbul, Pars Arte. 2024: Selam, Van Müzesi. 2025: ArtContact İstanbul, Ziba Art Gallery. 2026: Şahmaranla Kesişen Yollar, Çanakkale Seramik Müzesi." },
         href: "exhibitions-recognition",
       },
       {
         title: { fa: "هنر در فضای شهری", en: "Public art", tr: "Kamusal sanat" },
         body: {
-          fa: "در اردبیل، نامی دیوارنگارهٔ موزاییکی «باغمیشه» را در سال ۲۰۱۵ در ابعاد ۳۰۰ مترمربع و نقش‌برجستهٔ «پیرعبدالملک» را در سال ۲۰۱۶ در ابعاد ۲۷۰ مترمربع اجرا کرد. در سال ۲۰۱۸ «چهار فصل زندگی» را برای ورودی دانشگاه سما ساخت.",
+          fa: "در اردبیل، نامی دیوارنگاره موزاییکی «باغمیشه» را در سال ۲۰۱۵ در ابعاد ۳۰۰ مترمربع و نقش‌برجسته «پیرعبدالملک» را در سال ۲۰۱۶ در ابعاد ۲۷۰ مترمربع اجرا کرد. در سال ۲۰۱۸ «چهار فصل زندگی» را برای ورودی دانشگاه سما ساخت.",
           en: "In Ardabil, Nami created the 300 m² Baghmishe mosaic mural in 2015 and the 270 m² Pir Abdolmalek wall relief in 2016. In 2018 she made Four Seasons of Life for the entrance to Sama University.",
           tr: "Nami, Erdebil’de 2015’te 300 m² büyüklüğündeki Baghmishe duvar mozaiğini, 2016’da ise 270 m² büyüklüğündeki Pir Abdolmalek duvar rölyefini yaptı. 2018’de Sama Üniversitesi’nin girişi için Hayatın Dört Mevsimi adlı eseri hazırladı.",
         },
@@ -77,21 +77,19 @@ export const pages: Record<string, PageContent> = {
         id: "painting",
         title: { fa: "از نقاشی تا مجسمه‌سازی", en: "From painting to sculpture", tr: "Resimden heykele" },
         body: {
-          fa: "علاقهٔ پریسا نامی به نقاشی از دوران دبستان آغاز شد. او در سال ۱۳۸۴ به مجسمه‌سازی روی آورد و بعدها، هم‌زمان با اجرای دیوارنگاره‌ها و نقش‌برجسته‌های شهری در اردبیل، نقاشی و ساخت مجسمه را در آتلیهٔ خود ادامه داد. بیشتر این آثار شخصی تا سال‌ها به نمایش عمومی درنیامدند. از سال ۲۰۲۰ نمایش آثار سه‌بعدی بخش پررنگ‌تری از فعالیت او شد.",
+          fa: "علاقه پریسا نامی به نقاشی از دوران دبستان آغاز شد. او در سال ۱۳۸۴ به مجسمه‌سازی روی آورد و بعدها، هم‌زمان با اجرای دیوارنگاره‌ها و نقش‌برجسته‌های شهری در اردبیل، نقاشی و ساخت مجسمه را در آتلیه خود ادامه داد. بیشتر این آثار شخصی تا سال‌ها به نمایش عمومی درنیامدند. از سال ۲۰۲۰ نمایش آثار سه‌بعدی بخش پررنگ‌تری از فعالیت او شد.",
           en: "Parisa Nami began painting in primary school and took up sculpture in 2005–06. While creating murals and reliefs in Ardabil, she continued painting and making sculptures in her studio. For years she rarely showed these personal works. In 2020 she began exhibiting her three-dimensional work more widely.",
           tr: "Parisa Nami’nin resme ilgisi ilkokulda başladı. 2005–06 yıllarında heykele yöneldi. Erdebil’de duvar resimleri ve kabartmalar yaparken kendi atölyesinde resim ve heykel üretmeyi sürdürdü. Yıllarca bu kişisel çalışmalarını nadiren sergiledi. 2020’den itibaren üç boyutlu eserlerini daha sık izleyiciyle buluşturmaya başladı.",
         },
       },
       { title: { fa: "مسیر مجسمه‌سازی", en: "A sculptural practice", tr: "Heykel pratiği" }, body: { fa: "پریسا نامی در سال ۱۹۸۸ در اردبیل به دنیا آمد. او برای ساخت مجسمه به سراغ فرم‌هایی می‌رود که بیرون از آتلیه شکل می‌گیرند، از جمله شاخه‌های جداافتاده و تکه‌چوب‌هایی که فصل‌ها به‌مرور تغییرشان داده‌اند.", en: "Born in Ardabil in 1988, Parisa Nami draws on forms shaped outside the studio, including fallen branches and fragments of wood transformed by the seasons.", tr: "1988’de Erdebil’de doğan Parisa Nami, heykel çalışmalarında atölye dışında biçimlenen formlara yöneldi: yere düşen dallara ve mevsimlerin dönüştürdüğü ahşap parçalarına." } },
-      { id: "wood-and-bronze", title: { fa: "چوبِ پیدا‌شده، برنزِ درخشان", en: "Found wood, gleaming bronze", tr: "Buluntu ahşap, ışıldayan bronz" }, body: { fa: "نامی در متن «افزوده‌ای بر انحناهای مکشوف» از تکه‌چوب‌هایی می‌گوید که هرکدام از پیش فرمی یگانه دارند. برنز را به چوب می‌افزاید تا درخشش فلز در کنار بافت فرسودهٔ آن قرار بگیرد. در برخی آثار، همین پیوند به منقار یا سر یک پرنده بدل می‌شود و شکل چوب هنوز به چشم می‌آید.", en: "In An Addition to Discovered Curvatures, Nami describes finding pieces of wood that already have a distinct form. She adds bronze, setting its gleam against their weathered surfaces. In some sculptures, the bronze becomes a beak or a bird’s head, and the original shape of the wood remains visible.", tr: "Nami, Keşfedilen Eğrilere Bir Eklenti metninde, kendine özgü biçimlere sahip ahşap parçalarını nasıl bulduğunu anlatır. Bronzun ışıltısını ahşabın aşınmış dokusuyla buluşturur. Bazı heykellerde bronz bir gagaya ya da kuş başına dönüşürken ahşabın ilk biçimi görünür kalır." } },
+      { id: "wood-and-bronze", title: { fa: "چوبِ پیدا‌شده، برنزِ درخشان", en: "Found wood, gleaming bronze", tr: "Buluntu ahşap, ışıldayan bronz" }, body: { fa: "نامی در متن «افزوده‌ای بر انحناهای مکشوف» از تکه‌چوب‌هایی می‌گوید که هرکدام از پیش فرمی یگانه دارند. برنز را به چوب می‌افزاید تا درخشش فلز در کنار بافت فرسوده آن قرار بگیرد. در برخی آثار، همین پیوند به منقار یا سر یک پرنده بدل می‌شود و شکل چوب هنوز به چشم می‌آید.", en: "In An Addition to Discovered Curvatures, Nami describes finding pieces of wood that already have a distinct form. She adds bronze, setting its gleam against their weathered surfaces. In some sculptures, the bronze becomes a beak or a bird’s head, and the original shape of the wood remains visible.", tr: "Nami, Keşfedilen Eğrilere Bir Eklenti metninde, kendine özgü biçimlere sahip ahşap parçalarını nasıl bulduğunu anlatır. Bronzun ışıltısını ahşabın aşınmış dokusuyla buluşturur. Bazı heykellerde bronz bir gagaya ya da kuş başına dönüşürken ahşabın ilk biçimi görünür kalır." } },
     ],
   },
   contact: {
     eyebrow: "Contact", turkishEyebrow: "İletişim", title: { fa: "ارتباط و همکاری", en: "Contact & Collaboration", tr: "İletişim ve İş Birliği" },
     intro: { fa: "برای نمایش آثار، همکاری در پروژه‌های هنر شهری یا گفت‌وگوی رسانه‌ای با پریسا نامی از طریق واتس‌اپ یا اینستاگرام در تماس باشید.", en: "Contact Parisa Nami on WhatsApp or Instagram about exhibiting her sculptures, public art commissions or press interviews.", tr: "Heykel sergileri, kamusal sanat projeleri veya röportajlar için Parisa Nami’ye WhatsApp ya da Instagram üzerinden ulaşabilirsiniz." },
-    sections: [
-      { title: { fa: "شبکه‌های حرفه‌ای", en: "Professional Networks", tr: "Profesyonel Ağlar" }, body: { fa: "Instagram · LinkedIn", en: "Instagram · LinkedIn", tr: "Instagram · LinkedIn" } },
-    ],
+    sections: [],
   },
 };
 

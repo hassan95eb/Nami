@@ -10,9 +10,9 @@ export function CvRoadmap({ sections, locale }: { sections: PageSection[]; local
   const ref = useRef<HTMLOListElement>(null);
   const sourceLabel = { fa: "منبع", en: "Source", tr: "Kaynak" }[locale];
   const links = {
-    "exhibitions-recognition": [`/${locale}/exhibitions-recognition/`, { fa: "مشاهدهٔ نمایشگاه‌ها", en: "Explore exhibitions", tr: "Sergileri keşfedin" }[locale]],
+    "exhibitions-recognition": [`/${locale}/exhibitions-recognition/`, { fa: "مشاهده نمایشگاه‌ها", en: "Explore exhibitions", tr: "Sergileri keşfedin" }[locale]],
     "latent-film": [filmPaths[locale], { fa: "معرفی فیلم مکنون", en: "About Latent (for her)", tr: "Latent (for her) hakkında" }[locale]],
-    about: [`/${locale}/about/`, { fa: "زندگی‌نامهٔ پریسا نامی", en: "Parisa Nami’s biography", tr: "Parisa Nami’nin biyografisi" }[locale]],
+    about: [`/${locale}/about/`, { fa: "زندگی‌نامه پریسا نامی", en: "Parisa Nami’s biography", tr: "Parisa Nami’nin biyografisi" }[locale]],
   };
 
   useEffect(() => {

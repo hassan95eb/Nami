@@ -7,7 +7,7 @@ import { artworks } from "@/lib/content";
 import type { Locale } from "@/lib/site";
 
 const copy = {
-  fa: { label: "نگاهی نزدیک‌تر", title: "فرم، بافت، خیال", body: "شش قاب از جهان مجسمه‌های پریسا نامی", all: "مشاهدهٔ همهٔ آثار", image: "تصویر", details: "جزئیات اثر" },
+  fa: { label: "نگاهی نزدیک‌تر", title: "فرم، بافت، خیال", body: "شش قاب از جهان مجسمه‌های پریسا نامی", all: "مشاهده همه آثار", image: "تصویر", details: "نمای نزدیک اثر" },
   en: { label: "A closer look", title: "Form. Texture. Imagination.", body: "Six frames from the sculptural world of Parisa Nami", all: "View all works", image: "Image", details: "Artwork detail" },
   tr: { label: "Yakından bakış", title: "Biçim. Doku. Hayal.", body: "Parisa Nami’nin heykel dünyasından altı kare", all: "Tüm eserleri görün", image: "Görsel", details: "Eser detayı" },
 };

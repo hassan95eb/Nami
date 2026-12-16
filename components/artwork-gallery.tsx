@@ -5,6 +5,22 @@ import { useEffect, useRef, useState } from "react";
 import { content, type Artwork } from "@/lib/content";
 import type { Locale } from "@/lib/site";
 
+function GalleryArrow({ label, previous, disabled, onClick }: {
+  label: string;
+  previous?: boolean;
+  disabled: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button type="button" className="artwork-viewer-arrow" aria-label={label} title={label}
+      aria-disabled={disabled} onClick={disabled ? undefined : onClick}>
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d={previous ? "M20 12H4m7-7-7 7 7 7" : "M4 12h16m-7-7 7 7-7 7"} />
+      </svg>
+    </button>
+  );
+}
 
 export function ArtworkGallery({ locale, artworks }: { locale: Locale; artworks: Artwork[] }) {
   const t = content[locale].gallery;
@@ -56,19 +72,15 @@ export function ArtworkGallery({ locale, artworks }: { locale: Locale; artworks:
       }}>
         <div className="artwork-viewer-layout">
           <div className="artwork-viewer-toolbar">
-            <span dir="ltr" className="text-sm tabular-nums text-white/65">{open ? selectedIndex + 1 : 0} / {artworks.length}</span>
+            <span dir="ltr" aria-live="polite" aria-atomic="true" className="text-sm tabular-nums text-white/65">{(open ? selectedIndex + 1 : 0).toLocaleString(locale)} / {artworks.length.toLocaleString(locale)}</span>
             <button type="button" autoFocus className="artwork-viewer-button" onClick={() => setSelectedIndex(null)}>{t.close}<span aria-hidden="true">×</span></button>
           </div>
           <div className="artwork-viewer-stage" onClick={(event) => { if (event.target === event.currentTarget) setSelectedIndex(null); }}>
+            <GalleryArrow label={t.previous} previous disabled={selectedIndex === 0} onClick={() => move(-1)} />
             {selected && <Image src={selected.image} alt={selected.alt?.[locale] ?? selected.title ?? `${t.image} ${selectedIndex! + 1}`} width={400} height={600} sizes="100vw" className="artwork-viewer-image" preload />}
+            <GalleryArrow label={t.next} disabled={selectedIndex === artworks.length - 1} onClick={() => move(1)} />
           </div>
-          <div>
-          {selected?.title && <p aria-live="polite" className="mb-3 text-center text-sm text-white"><bdi>{selected.title}</bdi> · {selected.details}</p>}
-          <div className="artwork-viewer-navigation">
-            <button type="button" className="artwork-viewer-button" disabled={selectedIndex === 0} onClick={() => move(-1)}>{t.previous}</button>
-            <button type="button" className="artwork-viewer-button" disabled={selectedIndex === artworks.length - 1} onClick={() => move(1)}>{t.next}</button>
-          </div>
-          </div>
+          {selected?.title && <p aria-live="polite" className="text-center text-sm text-white"><bdi>{selected.title}</bdi> · {selected.details}</p>}
         </div>
       </dialog>
     </>

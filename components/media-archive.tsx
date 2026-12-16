@@ -1,13 +1,12 @@
 import type { Locale } from "@/lib/site";
-import { press, exhibitions } from "@/lib/media";
+import { exhibitions } from "@/lib/media";
 
-export function MediaArchive({ locale, kind }: { locale: Locale; kind: "press" | "exhibitions" }) {
+export function MediaArchive({ locale }: { locale: Locale }) {
   const languageIndex = { fa: 0, en: 1, tr: 2 }[locale];
-  const entries = kind === "press" ? press : exhibitions;
 
   return (
     <div className="mx-auto grid w-[min(92%,1200px)] gap-px border-y border-current/15 bg-current/15 sm:grid-cols-2">
-      {entries.map((entry) => (
+      {exhibitions.map((entry) => (
         <article id={entry.id} key={entry.title} className="flex flex-col gap-4 bg-paper p-6 target:outline-2 target:-outline-offset-2 target:outline-[#bba471] dark:bg-night md:p-9">
           {entry.date && <p dir="ltr" className="text-sm tabular-nums opacity-70">{entry.date}</p>}
           <h2 dir="ltr" className="text-xl font-medium md:text-2xl">{entry.title}</h2>

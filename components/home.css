@@ -118,22 +118,6 @@
   .scroll-gallery-track { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 }
 
-.reference-exhibitions .reference-heading h2 { margin-top: 6px; }
-.reference-exhibition-columns { max-width: 1280px; }
-.reference-exhibitions .reference-event { padding: 24px 26px 14px; border-radius: 8px; }
-.reference-event .reference-event-date { color: #76552c; opacity: 1; }
-.dark .reference-event .reference-event-date { color: #dfc18b; }
-.reference-event h3 { margin-top: 14px; font-size: clamp(19px,1.6vw,24px); }
-.reference-event .exhibition-venue { font-size: .9rem; margin-top: 6px; opacity: .8; }
-.reference-event .reference-event-summary { font-size: .95rem; margin-block: 16px 22px; }
-.reference-exhibitions .reference-event .exhibition-source { margin-top: auto; min-height: 46px; padding-top: 6px; font-size: .83rem; }
-@media (max-width: 930px) {
-  .reference-exhibition-columns { grid-template-columns: 1fr; gap: 16px; }
-  .reference-exhibitions .reference-event { padding: 18px 20px 10px; }
-  .reference-exhibitions .reference-heading { margin-bottom: 24px; }
-  .reference-exhibitions .reference-all-shows { margin-top: 28px; }
-  .reference-event .reference-event-summary { margin-block: 12px 16px; }
-}
 .contact-sculpture-scene { width: min(100%, 38svh, 340px); }
 .contact-photo { border-radius: 50% 50% 8px 8px / 33% 33% 8px 8px; }
 .contact-copy .home-section-body { margin-top: 18px; opacity: .85; }
@@ -160,10 +144,6 @@
   to { clip-path: inset(0 round 8px); transform: none; }
 }
 @keyframes home-lift { from { opacity: .45; translate: 0 24px; } to { opacity: 1; translate: none; } }
-@keyframes show-arrival {
-  from { opacity: .4; transform: perspective(1100px) rotateX(10deg) translateY(36px); }
-  to { opacity: 1; transform: none; }
-}
 @keyframes contact-detail { from { transform: scale(1.14) translateY(4%); } to { transform: none; } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -171,10 +151,7 @@
     .hero-visual { animation: hero-distance linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
     .reference-portrait { animation: portrait-arrival linear both; animation-timeline: view(); animation-range: entry 0% entry 65%; }
     .reference-biography, .contact-copy { animation: home-lift linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
-    .reference-event { transform-origin: center bottom; animation: show-arrival linear both; animation-timeline: view(); animation-range: entry 0% entry 44%; }
-    .reference-event:nth-child(2) { animation-range-end: entry 53%; }
-    .reference-event:nth-child(3) { animation-range-end: entry 62%; }
     .contact-photo img { animation: contact-detail linear both; animation-timeline: view(); animation-range: entry 0% cover 65%; }
-    :is(.reference-event,.reference-biography,.contact-copy):focus-within { animation: none; }
+    :is(.reference-biography,.contact-copy):focus-within { animation: none; }
   }
 }

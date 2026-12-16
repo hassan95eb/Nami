@@ -6,7 +6,7 @@ export const editions = [
 ] as const;
 
 export const labels = {
-  fa: { art: "کاتالوگ آثار", portfolio: "پورتفولیوی هنرمند", pages: "صفحه", open: "مشاهده", download: "دانلود", next: "نمای بعدی", prev: "نمای قبلی", page: "صفحهٔ" },
+  fa: { art: "کاتالوگ آثار", portfolio: "پورتفولیوی هنرمند", pages: "صفحه", open: "مشاهده", download: "دانلود", next: "نمای بعدی", prev: "نمای قبلی", page: "صفحه" },
   en: { art: "Artwork catalogue", portfolio: "Artist portfolio", pages: "pages", open: "View", download: "Download", next: "Next preview", prev: "Previous preview", page: "Page" },
   tr: { art: "Eser kataloğu", portfolio: "Sanatçı portfolyosu", pages: "sayfa", open: "Görüntüle", download: "İndir", next: "Sonraki ön izleme", prev: "Önceki ön izleme", page: "Sayfa" },
 };

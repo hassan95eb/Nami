@@ -5,6 +5,7 @@ import { ScrollGallery } from "@/components/scroll-gallery";
 import { HomeIntroduction, HomeExhibitions, HomeContact, HomeFooter } from "@/components/home-sections";
 import { HeroSlideshow } from "@/components/hero-slideshow";
 import { SiteHeader } from "@/components/site-header";
+import { instagram } from "@/lib/social";
 import { content } from "@/lib/content";
 import { isLocale, localeUrl, locales, siteUrl, type Locale } from "@/lib/site";
 
@@ -17,7 +18,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const artist = { "@type": "Person", name: t.artist,
     "@id": siteUrl + "/#artist",
     image: siteUrl + "/images/about/portrait.jpg",
-    sameAs: ["https://www.instagram.com/parisa.nami/", "https://www.imdb.com/name/nm15667049/"],
+    sameAs: [instagram.href, "https://www.imdb.com/name/nm15667049/"],
     alternateName: locale === "fa" ? "Parisa Nami" : "پریسا نامی",
     description: t.description,
     jobTitle: { fa: "مجسمه‌ساز و نقاش", en: "Sculptor and painter", tr: "Heykeltıraş ve ressam" }[locale],

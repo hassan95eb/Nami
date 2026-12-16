@@ -9,7 +9,7 @@ import type { Locale } from "@/lib/site";
 import "./book-reader.css";
 
 const text = {
-  fa: { back: "کاتالوگ‌ها", zoom: "بزرگ‌نمایی", fit: "اندازهٔ اصلی", jump: "رفتن به صفحه" },
+  fa: { back: "کاتالوگ‌ها", zoom: "بزرگ‌نمایی", fit: "اندازه اصلی", jump: "رفتن به صفحه" },
   en: { back: "Catalogues", zoom: "Zoom in", fit: "Fit page", jump: "Go to page" },
   tr: { back: "Kataloglar", zoom: "Yakınlaştır", fit: "Sayfaya sığdır", jump: "Sayfaya git" },
 };

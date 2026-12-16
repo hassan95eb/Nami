@@ -17,7 +17,7 @@ export function SculptureShow({ locale, title, names }: { locale: Locale; title:
   const start = useRef(0);
   const { previous, next } = content[locale].gallery;
   const copy = {
-    fa: { line: "چوب، برنز و ردّ زمان", explore: "تماشای مجموعه", pdf: "کاتالوگ‌ها", collection: "از مجموعهٔ" },
+    fa: { line: "چوب، برنز و ردّ زمان", explore: "تماشای مجموعه", pdf: "کاتالوگ‌ها", collection: "از مجموعه" },
     en: { line: "Wood, bronze and traces of time", explore: "Explore series", pdf: "Catalogues", collection: "From the series" },
     tr: { line: "Ahşap, bronz ve zamanın izleri", explore: "Seriyi keşfet", pdf: "Kataloglar", collection: "Seri" },
   }[locale];
@@ -42,7 +42,7 @@ export function SculptureShow({ locale, title, names }: { locale: Locale; title:
         ))}
       </svg>
       <div className="show-copy">
-        <span className="show-kicker" lang="en">PARISA NAMI</span>
+        <span className="show-kicker">{locale === "fa" ? content.fa.artist : "PARISA NAMI"}</span>
         <h1>{title}</h1>
         <p>{copy.line}</p>
         <div className="show-actions">
@@ -53,9 +53,9 @@ export function SculptureShow({ locale, title, names }: { locale: Locale; title:
       <div className="show-controls" dir="ltr">
         <button onClick={() => move(-1)} aria-label={previous}>←</button>
         <button onClick={() => move(1)} aria-label={next}>→</button>
-        <span>0{active+1}</span>
+        <span>{(active + 1).toLocaleString(locale, { minimumIntegerDigits: 2 })}</span>
         <div className="show-track"><i style={{ transform: `translateX(${active*100}%)` }} /></div>
-        <span>03</span>
+        <span>{slides.length.toLocaleString(locale, { minimumIntegerDigits: 2 })}</span>
       </div>
       <a className="show-credit" href={`#series-${current}`} aria-live="polite">
         <small>{copy.collection}</small> {names[current]}

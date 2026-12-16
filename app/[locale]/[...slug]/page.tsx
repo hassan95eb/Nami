@@ -4,6 +4,7 @@ import { Publications } from "@/components/publications";
 import { SculptureShow } from "@/components/sculpture-show";
 import { collections } from "@/lib/catalogue";
 import { MediaArchive } from "@/components/media-archive";
+import { PressArchive } from "@/components/press-archive";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -76,9 +77,9 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
   return (
     <main className="min-h-screen bg-paper text-ink dark:bg-night dark:text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-      <SiteHeader locale={locale} overlay={isPortfolio} path={`/${path}/`} />
+      <SiteHeader locale={locale} overlay={isPortfolio || path === "about"} path={`/${path}/`} />
       {isPortfolio && <SculptureShow locale={locale} title={page.title[locale]} names={series.map(s => s.name)} />}
-      {!isPortfolio && path !== "contact" && path !== "about" && <header className="mx-auto w-[min(92%,1440px)] pb-20 pt-20 md:pb-28 md:pt-28">
+      {!isPortfolio && !["contact", "about", "press"].includes(path) && <header className="mx-auto w-[min(92%,1440px)] pb-20 pt-20 md:pb-28 md:pt-28">
         <p className="section-label">{locale === "tr" ? page.turkishEyebrow : page.eyebrow}</p>
         <div className="mt-7 grid gap-8 lg:grid-cols-[1.35fr_.65fr] lg:items-end">
           <h1 className="display-title max-w-5xl text-[clamp(3.5rem,8vw,8rem)] font-light leading-[.9] tracking-[-.045em]">{page.title[locale]}</h1>
@@ -92,20 +93,24 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
         </div>
       )}
 
-      {mediaKind ? <MediaArchive locale={locale} kind={mediaKind} /> : path === "about" ? <ArtistAbout locale={locale} page={page} /> : path === "contact" ? <ContactPanel locale={locale} title={page.title[locale]} intro={page.intro[locale]} /> : isPortfolio ? (
+      {mediaKind === "press" ? (
+        <PressArchive locale={locale} title={heading} intro={page.intro[locale]} />
+      ) : mediaKind === "exhibitions" ? <MediaArchive locale={locale} /> : path === "about" ? <ArtistAbout locale={locale} page={page} /> : path === "contact" ? <ContactPanel locale={locale} title={page.title[locale]} intro={page.intro[locale]} /> : isPortfolio ? (
         <>
           <div className="sculpture-room">
             {series.map(({ name, description, works }, index) => (
               <section id={`series-${index}`} key={name} className="series-room">
                 <div className="series-note">
-                  <span lang="en">0{index+1} &nbsp; / &nbsp; {["Endless Face","Flowing","Birds of Dream"][index]}</span>
+                  {locale === "fa"
+                    ? <span>مجموعه {(index + 1).toLocaleString("fa", { minimumIntegerDigits: 2 })}</span>
+                    : <span lang="en">0{index+1} &nbsp; / &nbsp; {["Endless Face","Flowing","Birds of Dream"][index]}</span>}
                   <h2>{name}</h2>
                   <p>{description}</p>
                 </div>
                 <ArtworkGallery locale={locale} artworks={works} />
               </section>
             ))}
-            <h2 className="my-10 text-3xl">{{ fa: "نماهای دیگر و جزئیات", en: "Further views and details", tr: "Diğer açılar ve detaylar" }[locale]}</h2>
+            <h2 className="my-10 text-3xl">{{ fa: "نماهای دیگر آثار", en: "Further views and details", tr: "Diğer açılar ve detaylar" }[locale]}</h2>
             <ArtworkGallery locale={locale} artworks={artworks} />
           </div>
           <div id="catalogues" className="py-14"><Publications locale={locale} /></div>
@@ -122,13 +127,6 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
       </section>
       )}
 
-      {path === "press" && (
-        <div className="mx-auto w-[min(92%,1200px)] pt-10">
-          <Link className="inline-block border-b border-current/50 py-2 text-lg" href={`/${locale}/blog/`}>
-            {{ fa: "خواندن مقاله‌های وبلاگ پریسا نامی", en: "Read the Parisa Nami blog", tr: "Parisa Nami’nin blog yazılarını okuyun" }[locale]}
-          </Link>
-        </div>
-      )}
       {path === "cv" && <Publications locale={locale} />}
       <div className="mx-auto w-[min(92%,1200px)] pb-8"><PageTrail locale={locale} title={heading} url={url} /></div>
       <footer className="border-t border-black/10 py-8 text-sm text-black/45 dark:border-white/10 dark:text-white/45"><div className="mx-auto flex w-[min(92%,1440px)] flex-col justify-between gap-3 sm:flex-row"><p>© {new Date().getFullYear()} {t.artist}</p><p>{t.footer}</p></div></footer>

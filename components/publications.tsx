@@ -45,7 +45,7 @@ function Edition({ edition, locale }: { edition: typeof editions[number]; locale
           <p>{pages} {t.pages} <bdi>PDF · {size}</bdi></p>
           {id === "portfolio" && (
             <a download href="/documents/parisa-nami-portfolio-web.pdf" className="inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4">
-              {{ fa: "دانلود نسخهٔ کم‌حجم", en: "Smaller download", tr: "Küçük dosyayı indir" }[locale]} <bdi>13.5 MB</bdi>
+              {{ fa: "دانلود نسخه کم‌حجم", en: "Smaller download", tr: "Küçük dosyayı indir" }[locale]} <bdi>13.5 MB</bdi>
             </a>
           )}
         </div>

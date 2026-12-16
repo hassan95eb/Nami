@@ -11,7 +11,7 @@
 .journal-title h1,.journal-inner .story-open h1,.journal-inner .story-link h2,.journal-inner .story-body h2,.journal-inner .journal-more>h2 {
   font:400 clamp(36px,4.4vw,70px)/1.09 Georgia,serif;letter-spacing:-.035em;text-wrap:balance;
 }
-html[lang=fa] .journal-inner :is(h1,h2) {font-family:var(--font-heading);font-weight:450;line-height:1.55;letter-spacing:0}
+html[lang=fa] .journal-inner :is(h1,h2) {font-family:var(--font-heading);font-weight:550;line-height:1.38;letter-spacing:0}
 .journal-inner p {font-size:clamp(16px,1.25vw,20px);line-height:1.8;opacity:.83}
 .journal-title p {max-width:33em}
 .journal-inner .lead-story {grid-template-columns:1.13fr 1fr;gap:0;background:var(--surface);margin-bottom:clamp(50px,6vw,100px)}

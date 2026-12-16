@@ -1,10 +1,11 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Vazir";
-  src: url("/fonts/vazir/Vazir-Variable.woff2") format("woff2");
+  font-family: "Markazi Text";
+  src: url("/fonts/markazi/MarkaziText-Variable.woff2") format("woff2");
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 700;
+  size-adjust: 126%;
   font-display: swap;
 }
 
@@ -27,7 +28,7 @@
   --color-mist: #e4e3df;
 }
 
-:root { color-scheme: light; --font-persian: "Vazir", Tahoma, Arial, sans-serif; --font-heading: "Estedad", "Vazir", Tahoma, sans-serif; }
+:root { color-scheme: light; --font-persian: "Estedad", Tahoma, Arial, sans-serif; --font-heading: var(--font-persian); }
 :root.dark { color-scheme: dark; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -56,7 +57,6 @@ button { font: inherit; }
     radial-gradient(circle at 90% 32%, rgba(130, 160, 151, .08), transparent 30rem);
 }
 .display-title { font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif; font-stretch: condensed; }
-html[lang="fa"] .display-title { font-family: var(--font-persian); font-stretch: normal; }
 .section-label { font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: color-mix(in srgb, currentColor 48%, transparent); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -131,10 +131,22 @@ html[lang="fa"] .display-title { font-family: var(--font-persian); font-stretch:
   .hero-motion-image { transform: none; filter: grayscale(1) contrast(1.08) brightness(.9); }
 }
 
-/* Apply the bundled Vazir font to all Persian text and form controls. */
-html[lang="fa"] { --font-sans: var(--font-persian); }
-html[lang="fa"] body, :lang(fa) { font-family: var(--font-persian); }
+/* Let inline text inherit the correct face from its heading or paragraph. */
+html[lang="fa"] {
+  --font-sans: var(--font-persian);
+  --font-heading: "Markazi Text", var(--font-persian);
+}
+html[lang="fa"] body, [lang="fa"]:not(html) { font-family: var(--font-persian); }
 html[lang="fa"] :is(button, input, select, textarea) { font-family: inherit; }
+html[lang="fa"] :is(.hero-copy > p:first-child, [role="dialog"] nav a) {
+  letter-spacing: normal;
+  font-weight: 500;
+}
+html[lang="fa"] .hero-copy > p:first-child { font-size: .94rem; }
+html[lang="fa"] .hero-copy h1 { font-weight: 550; line-height: 1.32; }
+html[lang="fa"] .hero-copy > p:not(:first-child) { line-height: 2; font-size: clamp(1rem, 1.18vw, 1.125rem); }
+html[lang="fa"] .artwork-viewer-layout > p { line-height: 1.9; text-wrap: balance; }
+html[lang="fa"] .artwork-viewer-layout > p bdi { font-weight: 600; }
 .hero-cta {
   position: relative;
   isolation: isolate;
@@ -254,12 +266,54 @@ html[dir="rtl"] .hero-slide-next svg { rotate: 180deg; }
 .artwork-viewer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #10100f; color: white; }
 .artwork-viewer::backdrop { background: #10100f; }
 .artwork-viewer-layout { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; height: 100%; padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
-.artwork-viewer-toolbar, .artwork-viewer-navigation { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(100%, 1200px); margin-inline: auto; }
-.artwork-viewer-stage { display: flex; align-items: center; justify-content: center; min-height: 0; min-width: 0; }
-.artwork-viewer-image { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.artwork-viewer-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(100%, 1200px); margin-inline: auto; }
+.artwork-viewer-stage {
+  --arrow-size: clamp(44px, 4vw, 56px);
+  --arrow-gap: clamp(12px, 2vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  min-width: 0;
+  gap: var(--arrow-gap);
+}
+.artwork-viewer-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 2 * (var(--arrow-size) + var(--arrow-gap)));
+  max-height: 100%;
+  object-fit: contain;
+}
+.artwork-viewer-arrow {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+  border-radius: 50%;
+  border: 1px solid #ffffff65;
+  color: white;
+  background: #10100fc9;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.artwork-viewer-arrow:dir(rtl) svg { transform: scaleX(-1); }
+.artwork-viewer-arrow[aria-disabled="true"] { color: #ffffff60; border-color: #ffffff25; cursor: default; }
+.artwork-viewer-arrow:focus-visible { outline: 2px solid #dbbe83; outline-offset: 3px; }
+@media (hover: hover) {
+  .artwork-viewer-arrow[aria-disabled="false"]:hover { color: #10100f; background: #dbbe83; border-color: #dbbe83; }
+}
+@media (max-width: 639px) {
+  .artwork-viewer-stage { gap: 0; }
+  .artwork-viewer-image { max-width: 100%; }
+  .artwork-viewer-arrow:first-child { margin-inline-end: calc(-1 * var(--arrow-size)); }
+  .artwork-viewer-arrow:last-child { margin-inline-start: calc(-1 * var(--arrow-size)); }
+}
 .artwork-viewer-button { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 44px; min-width: 80px; padding: 8px 16px; border: 1px solid #ffffff40; border-radius: 999px; background: transparent; color: white; cursor: pointer; }
-.artwork-viewer-button:disabled { opacity: .3; cursor: default; }
-.artwork-viewer-button:hover:not(:disabled) { background: #ffffff18; }
+.artwork-viewer-button:hover { background: #ffffff18; }
 @media (min-width: 768px) { .artwork-viewer-layout { padding: 24px 32px; gap: 16px; } }
 
 /* Home: a sequence of distinct, restrained depth scenes. */
@@ -352,11 +406,12 @@ html[dir="rtl"] .contact-socials { justify-content: flex-end; }
 :is(h1, h2, h3), .display-title { font-family: var(--font-heading); font-stretch: normal; }
 html[lang="fa"] :is(h1, h2, h3), html[lang="fa"] .display-title {
   font-family: var(--font-heading);
-  font-weight: 600;
+  font-weight: 550;
   font-stretch: normal;
   letter-spacing: 0;
   word-spacing: normal;
-  line-height: 1.55;
+  line-height: 1.4;
+  text-wrap: balance;
 }
 html[lang="fa"] .home-section-title { font-size: clamp(1.8rem, 3.4vw, 3rem); line-height: 1.65; }
 html[lang="fa"] .section-label { letter-spacing: 0; font-size: .8rem; font-weight: 500; }
@@ -387,13 +442,6 @@ html[lang="fa"] .reference-heading h2 { font-size: clamp(1.8rem, 3vw, 3rem); fon
 .reference-art-object { width: clamp(100px, 14vw, 210px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 10px 16px #00000015; }
 .reference-art-object img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
 .reference-art-row figcaption { grid-column: 1 / -1; font-size: .65rem; opacity: .55; margin-top: 4px; text-align: center; }
-.reference-exhibition-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5%; max-width: 1080px; margin: 30px auto 0; }
-.reference-event { min-width: 0; display: flex; flex-direction: column; }
-.reference-event-date { opacity: .8; font: 13px/1.8 Arial, sans-serif; }
-.reference-event h3 { font: 500 clamp(1.05rem, 1.5vw, 1.4rem)/1.5 Arial, sans-serif; margin-top: 10px; text-wrap: balance; }
-.reference-event-summary { opacity: .75; font-size: .85rem; line-height: 1.95; margin-block: 16px 24px; }
-.reference-event .exhibition-source { border: 0; padding: 0; font-size: .65rem; }
-.reference-all-shows { display: flex; margin: 36px auto 0; }
 
 @media (max-width: 767px) {
 
@@ -403,20 +451,14 @@ html[lang="fa"] .reference-heading h2 { font-size: clamp(1.8rem, 3vw, 3rem); fon
   .reference-biography { font-size: .97rem; }
   .reference-art-row { gap: 12px 4%; }
   .reference-art-object { width: 100%; max-width: 160px; }
-  .reference-exhibition-columns { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 28px; }
-  .reference-event + .reference-event { border-top: 1px solid #88888835; padding-top: 24px; }
-  .reference-event h3 { font-size: 1.25rem; }
-  .reference-event-summary { margin-block: 12px 18px; }
 
   .reference-panel :is(.reference-image, .reference-text) { rotate: 0deg; }
 }
 @media (prefers-reduced-motion: reduce), print {
-  .reference-panel :is(.reference-image, .reference-text, .reference-heading, .reference-art-object, .reference-event) { animation: none !important; transform: none !important; }
+  .reference-panel :is(.reference-image, .reference-text, .reference-heading, .reference-art-object) { animation: none !important; transform: none !important; }
 }
 
 /* Calm, flat presentation keeps the artwork and navigation legible. */
-.reference-exhibitions { padding-block: 0; }
-.reference-exhibitions .reference-panel { min-height: 0; }
 .contact-sculpture-scene { padding: 0; width: min(100%, 340px); perspective: none; }
 .contact-photo { transform: none; border: 0; border-radius: 160px 160px 8px 8px; box-shadow: 0 18px 48px #00000028; }
 .home-contact-cta, .reference-button { justify-content: center; gap: 12px; min-height: 52px; padding: 13px 28px; border-radius: 999px; font-size: .9rem; font-weight: 500; transform: none; box-shadow: none; border: 1px solid #bba47166; transition: background 180ms, box-shadow 180ms; }
@@ -438,18 +480,6 @@ header.absolute .theme-toggle { background: #101b2c99; color: #fff; border-color
   .footer-navigation { width: 100%; }
 }
 
-/* Exhibition records stand independently from the artwork gallery above. */
-.reference-exhibitions { border-block: 1px solid #88888828; }
-.reference-exhibitions .reference-panel { padding-block: clamp(50px, 6vw, 88px); background: #eeece5; box-shadow: none; }
-.dark .reference-exhibitions .reference-panel { background: #1b211f; }
-.reference-exhibitions .reference-heading { animation: none; margin-bottom: 40px; }
-.reference-exhibition-columns { gap: 24px; margin-top: 0; align-items: stretch; }
-.reference-exhibitions .reference-event { position: relative; padding: 30px 26px 26px; border: 1px solid #88888830; border-top: 2px solid #bba471; border-radius: 12px; background: #ffffff80; }
-.dark .reference-exhibitions .reference-event { background: #ffffff04; }
-.reference-event h3 { margin-top: 22px; font-size: 1.25rem; }
-.reference-event-summary { margin-block: 20px 28px; }
-.reference-exhibitions .exhibition-source { padding-top: 20px; border-top: 1px solid #88888830; font-size: .75rem; min-height: 44px; }
-.reference-all-shows { margin-top: 40px; }
 /* A scroll-led route through the existing CV categories. */
 .cv-roadmap { width: min(90%, 1200px); margin-inline: auto; padding-block: 12px 100px; }
 .cv-road { position: relative; list-style: none; padding: 0; margin: 0; isolation: isolate; }

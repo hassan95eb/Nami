@@ -5,7 +5,7 @@ import { languageAlternates, localeUrl, openGraphLocales, socialImage, type Loca
 import type { Metadata } from "next";
 
 export const journal = {
-  fa: { blog: "وبلاگ", name: "وبلاگ پریسا نامی", home: "خانه", intro: "یادداشت‌هایی دربارهٔ مجسمه‌های پریسا نامی، از بافت چوب و درخشش برنز تا نقش هنر در فضای شهری.", read: "خواندن مقاله", time: "دقیقه مطالعه", more: "مقاله‌های دیگر", toc: "در این مقاله", sources: "منابع و تصاویر", related: "دیدن آثار مرتبط", date: "تاریخ نگارش" },
+  fa: { blog: "وبلاگ", name: "وبلاگ پریسا نامی", home: "خانه", intro: "یادداشت‌هایی درباره مجسمه‌های پریسا نامی، از بافت چوب و درخشش برنز تا نقش هنر در فضای شهری.", read: "خواندن مقاله", time: "دقیقه مطالعه", more: "مقاله‌های دیگر", toc: "در این مقاله", sources: "منابع و تصاویر", related: "دیدن آثار مرتبط", date: "تاریخ نگارش" },
   en: { blog: "Blog", name: "Parisa Nami Blog", home: "Home", intro: "Essays on Parisa Nami’s sculpture, from the grain of wood and the gleam of bronze to the place of art in the city.", read: "Read article", time: "min read", more: "More articles", toc: "In this article", sources: "Sources and images", related: "Explore related works", date: "Written on" },
   tr: { blog: "Blog", name: "Parisa Nami’nin Blogu", home: "Ana sayfa", intro: "Ahşabın dokusundan bronzun ışıltısına, kentte sanatın yerine kadar Parisa Nami’nin eserlerine yakından bakan yazılar.", read: "Yazıyı oku", time: "dk okuma", more: "Diğer yazılar", toc: "Bu yazıda", sources: "Kaynaklar ve görseller", related: "İlgili eserler", date: "Yazım tarihi" },
 };

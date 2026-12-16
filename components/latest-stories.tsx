@@ -7,7 +7,7 @@ import { ReadingIcon } from "./reading-icon";
 import "./latest-stories.css";
 
 const copy = {
-  fa: { title: "آخرین مقالات وبلاگ", all: "همهٔ مقاله‌ها" },
+  fa: { title: "آخرین مقالات وبلاگ", all: "همه مقاله‌ها" },
   en: { title: "Latest articles", all: "All articles" },
   tr: { title: "Son blog yazıları", all: "Tüm yazılar" },
 };
