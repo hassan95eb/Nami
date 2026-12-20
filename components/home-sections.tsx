@@ -4,7 +4,7 @@ import { SocialIcon } from "@/components/social-icon";
 import { instagram, socialLinks } from "@/lib/social";
 import { pages } from "@/lib/pages";
 import { exhibitions } from "@/lib/media";
-import { ExhibitionRail } from "./exhibition-rail";
+import { ArtworkGallery } from "./artwork-gallery";
 import "./home-exhibitions.css";
 import { artworks, content, navHref, navItems } from "@/lib/content";
 import type { Locale } from "@/lib/site";
@@ -37,6 +37,29 @@ export function HomeIntroduction({ locale }: { locale: Locale }) {
   );
 }
 
+const galleryCopy = {
+  fa: { label: "نگاهی نزدیک‌تر", title: "فرم، بافت، خیال", body: "شش قاب از جهان مجسمه‌های پریسا نامی", all: "مشاهده همه آثار" },
+  en: { label: "A closer look", title: "Form. Texture. Imagination.", body: "Six frames from the sculptural world of Parisa Nami", all: "View all works" },
+  tr: { label: "Yakından bakış", title: "Biçim. Doku. Hayal.", body: "Parisa Nami’nin heykel dünyasından altı kare", all: "Tüm eserleri görün" },
+};
+
+export function HomeGallery({ locale }: { locale: Locale }) {
+  const t = galleryCopy[locale];
+  return (
+    <section id="works" aria-labelledby="selected-works-title" className="home-gallery mx-auto w-[min(88%,1080px)] py-12 md:py-20">
+      <header className="mb-8 flex flex-wrap items-end justify-between gap-5">
+        <div>
+          <p className="text-sm opacity-75">{t.label}</p>
+          <h2 id="selected-works-title" className="my-3 text-3xl font-medium md:text-4xl">{t.title}</h2>
+          <p className="leading-7 opacity-80">{t.body}</p>
+        </div>
+        <Link className="home-text-link" href={navHref(locale, "portfolio")}>{t.all}</Link>
+      </header>
+      <ArtworkGallery locale={locale} artworks={artworks} />
+    </section>
+  );
+}
+
 function exhibitionDate(value: string, locale: Locale) {
   const [start, end] = value.split(" — ");
   const format = new Intl.DateTimeFormat(locale, {
@@ -61,7 +84,7 @@ export function HomeExhibitions({ locale }: { locale: Locale }) {
             {t.allShows}
           </Link>
         </header>
-        <ExhibitionRail locale={locale}>
+        <div className="show-rail">
           {exhibitions.flatMap(entry => {
             if (!entry.print) return [];
             const { city, faCity, faTitle, image } = entry.print;
@@ -87,7 +110,7 @@ export function HomeExhibitions({ locale }: { locale: Locale }) {
               </article>
             );
           })}
-        </ExhibitionRail>
+        </div>
       </div>
     </section>
   );

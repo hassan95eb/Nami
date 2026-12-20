@@ -1,11 +1,11 @@
 .letter {
-  --accent: #875c27;
-  --line: #d0cdc5;
+  --accent: #666666;
+  --line: #cccccc;
   --field: #fff;
-  --muted: #696760;
-  --button: #24231e;
-  --on-button: #fffaf1;
-  --error: #a22a1d;
+  --muted: #666666;
+  --button: #262626;
+  --on-button: #f5f5f5;
+  --error: #444444;
   width: min(92%, 1410px);
   margin: clamp(1.5rem, 3.2vw, 4rem) auto clamp(3rem, 5vw, 6rem);
   display: grid;
@@ -14,21 +14,21 @@
   gap: clamp(2.5rem, 6vw, 6rem);
 }
 .dark .letter {
-  --accent: #e3bf85;
-  --line: #4f4e47;
-  --field: #1f1f1c;
-  --muted: #b5b2a9;
-  --button: #e2c28f;
-  --on-button: #1b1711;
-  --error: #ffa79a;
+  --accent: #bbbbbb;
+  --line: #555555;
+  --field: #1a1a1a;
+  --muted: #aaaaaa;
+  --button: #cccccc;
+  --on-button: #1a1a1a;
+  --error: #bbbbbb;
 }
 .letter-art {
   position: relative;
   isolation: isolate;
   overflow: clip;
   border-radius: 1.35rem;
-  background: #13120f;
-  color: #fffaf1;
+  background: #111111;
+  color: #f5f5f5;
   min-height: clamp(610px, 76svh, 830px);
   align-self: stretch;
   display: grid;
@@ -49,7 +49,7 @@
   letter-spacing: -.04em;
   text-wrap: balance;
 }
-.letter-info p { font-size: clamp(.95rem, 1.06vw, 1.1rem); line-height: 1.8; margin-top: 1rem; color: #f4f1eb; text-wrap: pretty; }
+.letter-info p { font-size: clamp(.95rem, 1.06vw, 1.1rem); line-height: 1.8; margin-top: 1rem; color: #f5f5f5; text-wrap: pretty; }
 .letter-info:lang(fa) p { line-height: 2; margin-top: .6rem; }
 .letter address {
   border-top: 1px solid #fff4; margin-top: 1.5rem; padding-top: 1rem;
@@ -58,10 +58,10 @@
 }
 .letter address a {
   display: inline-flex; align-items: center; gap: .45rem; font: .9rem Arial, sans-serif;
-  color: #f9f6f0; min-height: 44px; transition: color .25s;
+  color: #f5f5f5; min-height: 44px; transition: color .25s;
 }
-.letter address svg { color: #e7c78d; transition: transform .3s; }
-.letter address a:hover { color: #e7c78d; }
+.letter address svg { color: #cccccc; transition: transform .3s; }
+.letter address a:hover { color: #cccccc; }
 .letter address a:hover svg { transform: translateY(-2px); }
 .letter form {
   display: grid; gap: clamp(1.2rem, 2.8svh, 2rem);

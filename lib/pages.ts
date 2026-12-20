@@ -1,13 +1,18 @@
 import type { Locale } from "./site";
-import { portfolioPdf } from "./catalogue";
+import { portfolioPdf, portfolioNames, catalogueNames, collectionNames } from "./catalogue";
 
 type LocalizedText = Record<Locale, string>;
 export type PageSection = { id?: string; title: LocalizedText; body: LocalizedText; href?: "latent-film" | "about" | "exhibitions-recognition"; source?: { label: string; url: string } };
 export type PageContent = { eyebrow: string; turkishEyebrow: string; title: LocalizedText; intro: LocalizedText; sections: PageSection[]; image?: string };
 
 export const pages: Record<string, PageContent> = {
+  catalogues: {
+    eyebrow: "Catalogues", turkishEyebrow: "Kataloglar", title: catalogueNames,
+    intro: { fa: "مطالعه و دریافت کاتالوگ‌های پریسا نامی", en: "Read and download Parisa Nami’s catalogues.", tr: "Parisa Nami’nin kataloglarını okuyun ve indirin." },
+    sections: [],
+  },
   portfolio: {
-    eyebrow: "Sculptures", turkishEyebrow: "Heykeller", title: { fa: "مجسمه‌ها", en: "Sculptures", tr: "Heykeller" },
+    eyebrow: "Sculptures", turkishEyebrow: "Heykeller", title: portfolioNames,
     intro: { fa: "مجسمه‌های پریسا نامی و نماهای نزدیک از فرم و بافت آن‌ها.", en: "Photographs of Parisa Nami’s sculptures, their forms and textures.", tr: "Parisa Nami’nin heykellerinin, biçimlerinin ve dokularının fotoğrafları." },
     sections: [],
   },
@@ -92,6 +97,14 @@ export const pages: Record<string, PageContent> = {
     sections: [],
   },
 };
+
+export const collectionPaths = Object.entries(collectionNames).map(([slug, title]) => {
+  const path = "portfolio/" + slug;
+  pages[path] = { ...pages.portfolio, title, intro: {
+    fa: title.fa + "، آثار پریسا نامی", en: title.en + " by Parisa Nami", tr: "Parisa Nami · " + title.tr,
+  } };
+  return path;
+});
 
 export function getPage(path: string): PageContent | undefined {
   return Object.hasOwn(pages, path) ? pages[path] : undefined;

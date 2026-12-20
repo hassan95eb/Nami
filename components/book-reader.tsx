@@ -3,15 +3,16 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { editions, labels } from "@/lib/editions";
-import { content, navHref } from "@/lib/content";
+import { BackLink } from "./back-link";
+import { content } from "@/lib/content";
 import { ReadingIcon } from "./reading-icon";
 import type { Locale } from "@/lib/site";
 import "./book-reader.css";
 
 const text = {
-  fa: { back: "کاتالوگ‌ها", zoom: "بزرگ‌نمایی", fit: "اندازه اصلی", jump: "رفتن به صفحه" },
-  en: { back: "Catalogues", zoom: "Zoom in", fit: "Fit page", jump: "Go to page" },
-  tr: { back: "Kataloglar", zoom: "Yakınlaştır", fit: "Sayfaya sığdır", jump: "Sayfaya git" },
+  fa: { zoom: "بزرگ‌نمایی", fit: "اندازه اصلی", jump: "رفتن به صفحه" },
+  en: { zoom: "Zoom in", fit: "Fit page", jump: "Go to page" },
+  tr: { zoom: "Yakınlaştır", fit: "Sayfaya sığdır", jump: "Sayfaya git" },
 };
 
 type Edition = typeof editions[number];
@@ -84,7 +85,7 @@ export function BookReader({ locale, edition }: { locale: Locale; edition: Editi
   return (
     <main className="reader">
       <header>
-        <a href={navHref(locale, "catalogues")}><ReadingIcon name="book" />{t.back}</a>
+        <BackLink locale={locale} path={`/reader/${id}/`} />
         <h1>{t[id]}</h1>
         <a href={href} download><ReadingIcon name="download" />{t.download}</a>
       </header>

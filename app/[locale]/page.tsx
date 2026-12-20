@@ -1,8 +1,7 @@
 import "@/components/home.css";
-import { LatestStories } from "@/components/latest-stories";
 import { HomeIntro } from "@/components/home-intro";
-import { ScrollGallery } from "@/components/scroll-gallery";
-import { HomeIntroduction, HomeExhibitions, HomeContact, HomeFooter } from "@/components/home-sections";
+import { LatestStories } from "@/components/latest-stories";
+import { HomeIntroduction, HomeGallery, HomeExhibitions, HomeContact, HomeFooter } from "@/components/home-sections";
 import { HeroSlideshow } from "@/components/hero-slideshow";
 import { SiteHeader } from "@/components/site-header";
 import { instagram } from "@/lib/social";
@@ -39,7 +38,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </div>
 
       <HomeIntroduction locale={locale} />
-      <ScrollGallery locale={locale} />
+      <HomeGallery locale={locale} />
       <HomeExhibitions locale={locale} />
       <LatestStories locale={locale} />
       <HomeContact locale={locale} />

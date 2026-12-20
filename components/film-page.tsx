@@ -70,12 +70,12 @@ export function FilmPage({ locale }: { locale: Locale }) {
           <svg viewBox="0 0 500 400" aria-hidden="true">
             <defs>
               <radialGradient id="nacre" cx=".33" cy=".27" r=".8">
-                <stop stopColor="#fffef3"/><stop offset=".32" stopColor="#efe1bb"/>
-                <stop offset=".77" stopColor="#97703d"/><stop offset=".93" stopColor="#503824"/>
-                <stop offset="1" stopColor="#d9b27b"/>
+                <stop stopColor="#ffffff"/><stop offset=".32" stopColor="#dddddd"/>
+                <stop offset=".77" stopColor="#777777"/><stop offset=".93" stopColor="#444444"/>
+                <stop offset="1" stopColor="#bbbbbb"/>
               </radialGradient>
             </defs>
-            <g fill="none" stroke="#eace95" strokeWidth=".8">
+            <g fill="none" stroke="#cccccc" strokeWidth=".8">
               {Array.from({ length: 32 }, (_, i) => (
                 <ellipse key={i} cx="250" cy="200" rx={116 + i * 4} ry={66 + i * 2}
                   transform={`rotate(${-54 + i * 1.6} 250 200)`} opacity={.7 - i * .016}/>

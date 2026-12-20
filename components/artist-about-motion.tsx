@@ -112,7 +112,6 @@ const photos = [
   { file: "gallery", width: 1920, height: 1194 },
   { file: "exhibition", width: 400, height: 600 },
   { file: "sculptures", width: 400, height: 600 },
-  { file: "event", width: 2048, height: 2048 },
 ];
 
 export function ExhibitionAlbum({ locale, captions }: { locale: Locale; captions: string[] }) {

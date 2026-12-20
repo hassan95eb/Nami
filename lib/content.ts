@@ -5,7 +5,10 @@ export type Artwork = {
   image: string;
   alt?: Record<Locale, string>;
   title?: string;
+  year?: string;
   details?: string;
+  views?: string[];
+  story?: string;
 };
 
 export const navItems = [
@@ -21,12 +24,11 @@ export const navItems = [
 ] as const;
 
 export function navHref(locale: Locale, slug: typeof navItems[number]["slug"]) {
-  if (slug === "catalogues") return `/${locale}/portfolio/#catalogues`;
   return slug ? `/${locale}/${slug}/` : `/${locale}/`;
 }
 
 export const sitePaths = [
-  "", "portfolio", "exhibitions-recognition", "cv", "press", "about", "contact",
+  "", "portfolio", "catalogues", "exhibitions-recognition", "cv", "press", "about", "contact",
 ] as const;
 
 // Describe what is visible in each photograph without inventing artwork titles.

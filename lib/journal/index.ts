@@ -11,9 +11,9 @@ export const journal = {
 };
 
 const entries = [
-  { written: "2026-12-15", published: "2026-12-15", slug: "birds-of-dream", versions: birds, cover: "dream", details: ["catalogue/naz"], related: "portfolio/#series-2", sources: [["portfolio",6],["art",35],["art",47],["art",51]] },
-  { written: "2026-12-15", published: "2026-12-15", slug: "endless-face", versions: faces, cover: "scream", details: ["catalogue/broken"], related: "portfolio/#series-0", sources: [["portfolio",8],["art",10],["art",12],["art",15]] },
-  { written: "2026-12-15", published: "2026-12-15", slug: "tree-of-life", versions: tree, cover: "tree", details: ["journal/977","journal/982"], related: "about/", sources: [["portfolio",11],["portfolio",13]] },
+  { written: "2026-12-15", published: "2026-12-15", slug: "birds-of-dream", versions: birds, cover: "dream", details: ["catalogue/naz"], related: "portfolio/birds-of-dream/", sources: [["portfolio",6],["art",35],["art",47],["art",51]] },
+  { written: "2026-12-15", published: "2026-12-15", slug: "endless-face", versions: faces, cover: "scream", details: ["catalogue/broken"], related: "portfolio/characters/", sources: [["portfolio",8],["art",10],["art",12],["art",15]] },
+  { written: "2026-12-15", published: "2026-12-15", slug: "tree-of-life", versions: tree, cover: "tree", details: ["journal/977","journal/982"], related: "portfolio/urban-design/#tree-of-life", sources: [["portfolio",11],["portfolio",13]] },
 ] as const;
 
 // Add a publication date only after the first public release of each story.

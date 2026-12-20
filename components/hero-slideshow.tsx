@@ -194,15 +194,15 @@ export function HeroSlideshow({ locale }: { locale: Locale }) {
           <div className="flex flex-1 items-center gap-2">
             {slides.map((slide, index) => (
               <button key={slide.image} type="button" onClick={() => swiperRef.current?.slideToLoop(index)} aria-label={slide.eyebrow[locale]} aria-pressed={active === index} className="group flex h-11 flex-1 items-center">
-                <span aria-hidden="true" className={`h-[3px] w-full transition-colors duration-500 ${active === index ? "bg-white" : "bg-white/25 group-hover:bg-white/60"}`} />
+                <span aria-hidden="true" className={`h-[2px] w-full transition-colors duration-500 ${active === index ? "bg-white" : "bg-white/25 group-hover:bg-white/60"}`} />
               </button>
             ))}
           </div>
           <span className="text-xs tabular-nums text-white/50">{String(slides.length).padStart(2, "0")}</span>
-          <button type="button" onClick={() => swiperRef.current?.slideNext()} aria-label={nextLabel} title={nextLabel} className="hero-slide-next grid size-11 shrink-0 place-items-center rounded-full border border-white/30 transition hover:border-white hover:bg-white hover:text-[#0b1628]">
+          <button type="button" onClick={() => swiperRef.current?.slideNext()} aria-label={nextLabel} title={nextLabel} className="hero-slide-next grid size-11 shrink-0 place-items-center transition hover:bg-white hover:text-[#111111]">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-5"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
-          <button type="button" onClick={() => setPlaying(value => !value)} aria-label={playing ? labels[locale].pause : labels[locale].play} className="grid size-11 shrink-0 place-items-center rounded-full border border-white/25 text-xs transition hover:bg-white/10">
+          <button type="button" onClick={() => setPlaying(value => !value)} aria-label={playing ? labels[locale].pause : labels[locale].play} className="grid size-11 shrink-0 place-items-center text-xs transition hover:bg-white/10">
             <span aria-hidden="true">{playing ? "Ⅱ" : "▶"}</span>
           </button>
         </div>

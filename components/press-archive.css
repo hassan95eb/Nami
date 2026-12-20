@@ -1,8 +1,8 @@
 .press-room {
-  --metal: #845c29;
-  --hairline: #d8d5cd;
-  --muted: #595750;
-  --wash: #efede6;
+  --metal: #666666;
+  --hairline: #dddddd;
+  --muted: #555555;
+  --wash: #e8e8e8;
   display: grid;
   width: min(89%, 1260px);
   grid-template-columns: 36% minmax(0, 1fr);
@@ -11,10 +11,10 @@
   margin: clamp(2rem, 4.5vw, 5rem) auto;
 }
 .dark .press-room {
-  --metal: #dfbd81;
-  --hairline: #414039;
-  --muted: #c7c4bb;
-  --wash: #262621;
+  --metal: #bbbbbb;
+  --hairline: #444444;
+  --muted: #cccccc;
+  --wash: #262626;
 }
 .press-cover { display: grid; gap: 1.65rem; }
 .press-artist, .press-meta, .press-blog, .press-tools, .press-tools > div, .press-story ul, .press-story li a {

@@ -1,8 +1,8 @@
 import { CvRoadmap } from "@/components/cv-roadmap";
 import { FilmPage, filmMetadata } from "@/components/film-page";
 import { Publications } from "@/components/publications";
-import { SculptureShow } from "@/components/sculpture-show";
-import { collections } from "@/lib/catalogue";
+import { CollectionIndex, CollectionPage } from "@/components/collection-index";
+import { collections, portfolioImages } from "@/lib/catalogue";
 import { MediaArchive } from "@/components/media-archive";
 import { PressArchive } from "@/components/press-archive";
 import type { Metadata } from "next";
@@ -11,11 +11,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArtistAbout } from "@/components/artist-about";
 import { ContactPanel } from "@/components/contact-panel";
-import { ArtworkGallery } from "@/components/artwork-gallery";
 import { SiteHeader } from "@/components/site-header";
-import { artworks, content, sitePaths } from "@/lib/content";
+import { content, sitePaths } from "@/lib/content";
 import { PageTrail } from "@/components/page-trail";
-import { getPage } from "@/lib/pages";
+import { getPage, collectionPaths } from "@/lib/pages";
 import { isLocale, languageAlternates, localeUrl, locales, openGraphLocales, socialImage, siteUrl, type Locale } from "@/lib/site";
 
 type Params = { locale: string; slug: string[] };
@@ -23,7 +22,7 @@ const biography = { fa: "زندگی‌نامه", en: "Biography", tr: "Biyografi
 
 export function generateStaticParams() {
   return locales.flatMap((locale) => [
-    ...sitePaths.filter(Boolean).map((path) => ({ locale, slug: path.split("/") })),
+    ...[...sitePaths, ...collectionPaths].filter(Boolean).map((path) => ({ locale, slug: path.split("/") })),
     ...(locale === "en" ? [] : [{ locale, slug: ["latent-film"] }]),
   ]);
 }
@@ -38,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const heading = path === "about" ? biography[locale] : page.title[locale];
   const title = `${heading} | ${content[locale].artist}`;
   const description = page.intro[locale];
-  const image = socialImage(path, title);
+  const image = socialImage(path.startsWith("portfolio/") || path === "catalogues" ? "portfolio" : path, title);
   return {
     title, description,
     alternates: { canonical: localeUrl(locale, `/${path}/`), languages: languageAlternates(`/${path}/`) },
@@ -57,11 +56,11 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
   const t = content[locale];
   const mediaKind = path === "press" ? "press" : path === "exhibitions-recognition" ? "exhibitions" : null;
   const isPortfolio = path === "portfolio";
-  const series = isPortfolio ? collections(locale) : [];
+  const collection = path.startsWith("portfolio/") ? collections(locale).find(c => c.slug === slug[1]) : undefined;
   const url = localeUrl(locale, `/${path}/`);
   const heading = path === "about" ? biography[locale] : page.title[locale];
   const artist = { "@id": siteUrl + "/#artist", "@type": "Person", name: t.artist, url: localeUrl(locale, "/") };
-  const type = isPortfolio ? "ImageGallery" : path === "about" ? "ProfilePage"
+  const type = isPortfolio || collection ? "ImageGallery" : path === "about" ? "ProfilePage"
     : path === "contact" ? "ContactPage" : mediaKind ? "CollectionPage" : "WebPage";
   const schema = {
     "@context": "https://schema.org",
@@ -69,17 +68,14 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
     name: heading, description: page.intro[locale], inLanguage: locale, url,
     about: artist,
     mainEntity: path === "about" ? { ...artist, image: siteUrl + "/images/about/portrait.jpg" } : undefined,
-    image: isPortfolio
-      ? [...series.flatMap(group => group.works), ...artworks].map(art => siteUrl + art.image)
-      : undefined,
+    image: portfolioImages(path, locale)?.map(image => siteUrl + image),
   };
 
   return (
     <main className="min-h-screen bg-paper text-ink dark:bg-night dark:text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-      <SiteHeader locale={locale} overlay={isPortfolio || path === "about"} path={`/${path}/`} />
-      {isPortfolio && <SculptureShow locale={locale} title={page.title[locale]} names={series.map(s => s.name)} />}
-      {!isPortfolio && !["contact", "about", "press"].includes(path) && <header className="mx-auto w-[min(92%,1440px)] pb-20 pt-20 md:pb-28 md:pt-28">
+      <SiteHeader locale={locale} overlay={path === "about"} path={`/${path}/`} />
+      {!isPortfolio && !collection && !mediaKind && !["catalogues", "contact", "about"].includes(path) && <header className="mx-auto w-[min(92%,1440px)] pb-20 pt-20 md:pb-28 md:pt-28">
         <p className="section-label">{locale === "tr" ? page.turkishEyebrow : page.eyebrow}</p>
         <div className="mt-7 grid gap-8 lg:grid-cols-[1.35fr_.65fr] lg:items-end">
           <h1 className="display-title max-w-5xl text-[clamp(3.5rem,8vw,8rem)] font-light leading-[.9] tracking-[-.045em]">{page.title[locale]}</h1>
@@ -95,26 +91,13 @@ export default async function InteriorPage({ params }: { params: Promise<Params>
 
       {mediaKind === "press" ? (
         <PressArchive locale={locale} title={heading} intro={page.intro[locale]} />
-      ) : mediaKind === "exhibitions" ? <MediaArchive locale={locale} /> : path === "about" ? <ArtistAbout locale={locale} page={page} /> : path === "contact" ? <ContactPanel locale={locale} title={page.title[locale]} intro={page.intro[locale]} /> : isPortfolio ? (
-        <>
-          <div className="sculpture-room">
-            {series.map(({ name, description, works }, index) => (
-              <section id={`series-${index}`} key={name} className="series-room">
-                <div className="series-note">
-                  {locale === "fa"
-                    ? <span>مجموعه {(index + 1).toLocaleString("fa", { minimumIntegerDigits: 2 })}</span>
-                    : <span lang="en">0{index+1} &nbsp; / &nbsp; {["Endless Face","Flowing","Birds of Dream"][index]}</span>}
-                  <h2>{name}</h2>
-                  <p>{description}</p>
-                </div>
-                <ArtworkGallery locale={locale} artworks={works} />
-              </section>
-            ))}
-            <h2 className="my-10 text-3xl">{{ fa: "نماهای دیگر آثار", en: "Further views and details", tr: "Diğer açılar ve detaylar" }[locale]}</h2>
-            <ArtworkGallery locale={locale} artworks={artworks} />
-          </div>
-          <div id="catalogues" className="py-14"><Publications locale={locale} /></div>
-        </>
+      ) : mediaKind === "exhibitions" ? <MediaArchive locale={locale} title={heading} /> : path === "about" ? <ArtistAbout locale={locale} page={page} /> : path === "contact" ? <ContactPanel locale={locale} title={page.title[locale]} intro={page.intro[locale]} /> : collection ? (
+        <CollectionPage locale={locale} collection={collection} />
+      ) : isPortfolio ? <CollectionIndex locale={locale} /> : path === "catalogues" ? (
+        <section className="py-12">
+          <h1 className="mx-auto mb-8 w-[min(90%,1080px)] text-3xl">{heading}</h1>
+          <Publications locale={locale} />
+        </section>
       ) : path === "cv" ? <CvRoadmap sections={page.sections} locale={locale} /> : (
       <section className="mx-auto w-[min(92%,1200px)] py-20 md:py-28">
         <div className="divide-y divide-black/15 border-y border-black/15 dark:divide-white/15 dark:border-white/15">

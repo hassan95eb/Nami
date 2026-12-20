@@ -1,9 +1,9 @@
 .journal {
-  --bronze:#815222;
+  --bronze:#555555;
   --rule:color-mix(in srgb,currentColor 17%,transparent);
-  --surface:#efece6;
+  --surface:#e8e8e8;
 }
-.dark .journal {--bronze:#dfbc86;--surface:#211f1c}
+.dark .journal {--bronze:#bbbbbb;--surface:#1a1a1a}
 .journal-inner {width:min(88%,1280px);margin:auto;padding-bottom:clamp(60px,8vw,130px)}
 .journal-inner a:focus-visible {outline:2px solid var(--bronze);outline-offset:5px}
 .journal-title,.story-open,.journal-pair,.lead-story,.story-body {display:grid;align-items:center;gap:clamp(28px,4vw,72px);grid-template-columns:repeat(2,minmax(0,1fr))}

@@ -1,6 +1,6 @@
 .bio {
-  --bronze: #805725;
-  --gold: #e4c287;
+  --bronze: #555555;
+  --gold: #cccccc;
   --space: clamp(4rem, 8vw, 9rem);
 }
 .dark .bio { --bronze: var(--gold); }
@@ -22,13 +22,13 @@ html[lang="fa"] .bio h1 { font-size: clamp(4.5rem, 7.5vw, 9rem); line-height: 1.
 .bio-link:hover::after { background-position: left; }
 .bio button { cursor: pointer; }
 
-.bio-hero, .bio-tree {
+.bio-hero {
   --bronze: var(--gold);
   position: relative;
   isolation: isolate;
   overflow: clip;
-  background: #121310;
-  color: #faf6ee;
+  background: #111111;
+  color: #f5f5f5;
 }
 .bio-hero {
   display: grid;
@@ -46,7 +46,7 @@ html[lang="fa"] .bio h1 { font-size: clamp(4.5rem, 7.5vw, 9rem); line-height: 1.
 .bio-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 35% 25%; }
 .bio-hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(#10100fe6, transparent max(180px, 27%), transparent 75%, #12131099);
+  background: linear-gradient(#111111e6, transparent max(180px, 27%), transparent 75%, #11111199);
 }
 .bio-grain {
   position: absolute; width: 49%; bottom: -26%; right: -12%; z-index: -1;
@@ -64,16 +64,16 @@ html[lang="fa"] .bio h1 { font-size: clamp(4.5rem, 7.5vw, 9rem); line-height: 1.
   border: 1px solid var(--bronze); border-radius: 50%; color: var(--bronze);
   transition: color .3s, background .3s, transform .35s;
 }
-.bio-scroll:hover span { transform: translateY(4px); background: var(--gold); color: #121310; }
+.bio-scroll:hover span { transform: translateY(4px); background: var(--gold); color: #111111; }
 
 .bio-story { padding-block: var(--space); }
 .bio-chapter { display: flex; flex-direction: column; justify-content: center; gap: 1.35rem; }
 .bio-chapter .bio-kicker { font: italic 1.55rem/1.25 Georgia, var(--font-persian); }
-.bio-clip { position: relative; overflow: hidden; background: #292520; aspect-ratio: 16/9; }
+.bio-clip { position: relative; overflow: hidden; background: #262626; aspect-ratio: 16/9; }
 .bio-clip video { width: 100%; height: 100%; object-fit: cover; }
 .bio-clip button {
   position: absolute; inset-inline-end: 1rem; bottom: 1rem; width: 2.8rem; height: 2.8rem;
-  color: white; border-color: #ffffff80; background: #14120e99;
+  color: white; border-color: #ffffff80; background: #11111199;
 }
 .bio-clip button:hover { background: #111; }
 .bio-part + .bio-part { margin-top: 4rem; }
@@ -81,7 +81,7 @@ html[lang="fa"] .bio h1 { font-size: clamp(4.5rem, 7.5vw, 9rem); line-height: 1.
 .bio-chapter { scroll-margin-top: 3rem; }
 @media (min-width: 850px) {
   .bio-intro:dir(ltr) { margin-left: 60%; margin-right: 5%; }
-  .bio-story, .bio-pair { display: grid; grid-template-columns: 1fr 1.18fr; column-gap: 8%; }
+  .bio-story { display: grid; grid-template-columns: 1fr 1.18fr; column-gap: 8%; }
   .bio-part { display: contents; }
   .bio-chapter { grid-column: 1; padding-block: 3.5rem; }
   .bio-chapter + .bio-clip { grid-column: 2; align-self: center; margin: 0; aspect-ratio: 1.25; }
@@ -99,19 +99,6 @@ html[lang="fa"] .bio h1 { font-size: clamp(4.5rem, 7.5vw, 9rem); line-height: 1.
   .bio-clip[inert] video { transform: scale(1.06); }
 }
 
-.bio-tree { padding-block: var(--space); background: radial-gradient(ellipse at 65% 45%, #442d20, #201813 76%); }
-.bio-tree .bio-grain { right: -6%; bottom: -32%; width: 58%; }
-.bio-pair { align-items: center; grid-template-columns: 1fr 1fr; }
-.bio-art {
-  position: relative; overflow: hidden; aspect-ratio: 1; width: min(96%, 480px); margin: auto;
-  outline: 1px solid #d5b78080; outline-offset: 12px; box-shadow: 0 22px 48px #100a0677;
-}
-/* The catalogue reproduction includes black side margins and a typeset caption. */
-.bio-art img { position: absolute; width: 124%; max-width: none; left: -12%; top: -2.25%; }
-.bio-tree h2 { margin: 1.25rem 0 .5rem; }
-.bio-size { color: var(--gold); font-size: .9rem; }
-.bio-tree .bio-body { margin: 1.7rem 0 1rem; }
-
 .bio-album { padding-block: var(--space) 2rem; }
 .bio-reel { margin-top: 2.5rem; display: grid; grid-template-columns: 1.9fr 1fr; align-items: center; gap: 7%; }
 .bio-display { position: relative; aspect-ratio: 1.55; background: #8881; touch-action: pan-y pinch-zoom; }
@@ -120,7 +107,7 @@ html[lang="fa"] .bio h1 { font-size: clamp(4.5rem, 7.5vw, 9rem); line-height: 1.
 .bio-picker { display: grid; gap: 2.25rem; }
 .bio-picker p { font-size: 1.08rem; line-height: 1.9; }
 .bio-picker .bio-kicker { margin-bottom: 1.2rem; }
-.bio-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: .85rem; }
+.bio-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .85rem; }
 .bio-thumbs img { width: 100%; aspect-ratio: 4/5; object-fit: cover; opacity: .62; transition: opacity .3s; }
 .bio-thumbs button:is(:hover,[aria-pressed=true]) img { opacity: 1; }
 .bio-thumbs [aria-pressed=true] img { outline: 1px solid var(--bronze); outline-offset: 4px; }
@@ -134,14 +121,13 @@ html[lang="fa"] .bio h1 { font-size: clamp(4.5rem, 7.5vw, 9rem); line-height: 1.
   .bio-hero { display: block; padding: 0 0 3.1rem; }
   .bio-portrait { position: relative; inset: auto; width: 100%; height: clamp(385px, 102vw, 655px); padding-top: 3.7rem; mask-image: linear-gradient(black 65%, transparent 100%); }
   .bio-portrait img { object-position: 43% 21%; }
-  .bio-hero::before { background: linear-gradient(#121310 3.6rem, transparent 11.5rem); }
+  .bio-hero::before { background: linear-gradient(#111111 3.6rem, transparent 11.5rem); }
   .bio-grain { width: 85%; bottom: -12%; right: -22%; }
   .bio-intro { width: 88%; margin: -.45rem auto 0; }
   .bio-intro h1, html[lang="fa"] .bio h1 { font-size: clamp(3.5rem, 13vw, 5.2rem); margin: .8rem 0; }
   .bio-intro .bio-body { max-width: 34em; }
   .bio-actions { margin-top: 1.5rem; }
   .bio-scroll span { width: 2.9rem; height: 2.9rem; }
-  .bio-art { width: min(92%, 420px); margin-bottom: 3.5rem; }
   .bio-reel { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem; }
   .bio-display { width: 100%; aspect-ratio: 1.12; }
   .bio-picker { width: 100%; grid-template-columns: 1fr auto; align-items: center; gap: 1.35rem .6rem; }
@@ -160,8 +146,7 @@ html[lang="fa"] .bio h1 { font-size: clamp(4.5rem, 7.5vw, 9rem); line-height: 1.
   .bio-grain path { stroke-dasharray: 1600; animation: bio-trace 2.5s ease-out backwards; }
   @supports (animation-timeline: view()) {
     .bio-portrait img { animation: bio-depth linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-    .bio-art, .bio-reel, .bio-chapter > h2 { animation: bio-arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
-    .bio-tree .bio-grain path { animation-timeline: view(); animation-range: entry 0% cover 60%; }
+    .bio-reel, .bio-chapter > h2 { animation: bio-arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
   }
 }
 @keyframes bio-trace { from { stroke-dashoffset: 1600; } to { stroke-dashoffset: 0; } }
